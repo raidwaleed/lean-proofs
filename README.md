@@ -36,7 +36,8 @@ contain no new mathematics; the credit for each result belongs to the authors ci
 ### Formalizations of published results
 
 Each folder holds the Lean file and a `SOLUTION.md` that quotes the problem, cites the paper, lists
-what is proved theorem by theorem, and says what is **not** formalized.
+what is proved theorem by theorem, and says what is **not** formalized. Rows marked "Partial" cover only
+part of the paper's answer.
 
 | Entry | Published result that is formalized | Pull request |
 |---|---|---|
@@ -48,7 +49,12 @@ what is proved theorem by theorem, and says what is **not** formalized.
 | [FORM-20738](unsolved-science/FORM-20738-t-norms-strong-negations) | Ghiselli Ricci's answer to Jayaram's two problems: an Archimedean t-subnorm with involutive associated negation is left-continuous and conditionally cancellative. | [#1779](https://github.com/Okidoki9903/unsolved-science/pull/1779) |
 | [FORM-20213](unsolved-science/FORM-20213-type-2-t-norms) | Wu and Chen's negative answer on convolution t-norms for type-2 fuzzy sets (their Theorems 21 and 22). | [#1781](https://github.com/Okidoki9903/unsolved-science/pull/1781) |
 | [FORM-20547](unsolved-science/FORM-20547-pseudo-bck-filters) | Wang Wei: in pseudo BCK algebras, implicative pseudo-filters and Boolean filters coincide (Theorems 4.3 to 4.5). | [#1782](https://github.com/Okidoki9903/unsolved-science/pull/1782) |
-| [ARXP-30056](unsolved-science/ARXP-30056-hyper-zagreb-index) | Das and Bera's maximum of the hyper-Zagreb index for a given vertex connectivity (Theorem 2.5) and independence number (Theorem 2.2). Their edge-connectivity theorem is not formalized. | [#1794](https://github.com/Okidoki9903/unsolved-science/pull/1794) |
+| [ARXP-30056](unsolved-science/ARXP-30056-hyper-zagreb-index) | Partial: Das and Bera's maximum of the hyper-Zagreb index for a given vertex connectivity (Theorem 2.5) and independence number (Theorem 2.2). Their edge-connectivity theorem (2.6) is not formalized. | [#1794](https://github.com/Okidoki9903/unsolved-science/pull/1794) |
+| [FORM-20555](unsolved-science/FORM-20555-pseudo-bck-filters-2015) | Wang, Wan, Du and Xu's partial answers (2015) on implicative pseudo-filters, Boolean filters and implicative BCK-algebras (their Theorems 4.6, 4.10 and 4.12). | [#1833](https://github.com/Okidoki9903/unsolved-science/pull/1833) |
+| [FORM-20295](unsolved-science/FORM-20295-quorum-colorings) | Partial: Sahbi and Chellali's bound `ψq(G) + ψq(Ḡ) ≤ n + 2` for the quorum coloring number (Theorem 10), with sharpness. Their NP-completeness result and their Section 5 are not formalized. | [#1834](https://github.com/Okidoki9903/unsolved-science/pull/1834) |
+| [FORM-20960](unsolved-science/FORM-20960-graceful-labelings) | D'Souza and Pereira's six-vertex example that answers four problems on graceful labelings (their Section 3). | [#1835](https://github.com/Okidoki9903/unsolved-science/pull/1835) |
+| [FORM-21051](unsolved-science/FORM-21051-feedback-arc-sets) | Partial: Vargas Koch and Vogl's outerplanar counterexample (Theorem 17) to a published identity between feedback arc sets and acyclic disconnection. Their characterization theorem (Theorem 7) is not formalized. | [#1836](https://github.com/Okidoki9903/unsolved-science/pull/1836) |
+| [FORM-21003](unsolved-science/FORM-21003-cusa-huygens-inequality) | Partial: Chen's Theorem 15 and the necessity half of the answer on the generalized Cusa–Huygens inequality. The sufficiency half (Theorem 18) is not formalized. | [#1837](https://github.com/Okidoki9903/unsolved-science/pull/1837) |
 
 ## Checking the files
 
@@ -60,7 +66,7 @@ lake env lean unsolved-science/FORM-20265-g-drazin-partial-order/GDrazinConverse
 ```
 
 They were developed with Lean 4.33.1 and Mathlib v4.33.1. The site's own check compiles them with
-Lean 4.36.0 and Mathlib v4.36.0 and audits the axioms; all twelve pass it. No file uses `sorry`, and
+Lean 4.36.0 and Mathlib v4.36.0 and audits the axioms; all seventeen pass it. No file uses `sorry`, and
 the only axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 **`left-to-solve/`.** Each file imports a statement module `OMAStatements.S_<id>` from the Left to

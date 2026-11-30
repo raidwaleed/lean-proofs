@@ -1,0 +1,80 @@
+# Lean proofs
+
+Machine-checked Lean 4 proofs and formalizations submitted by [@raidwaleed](https://github.com/raidwaleed)
+to two public problem sites:
+
+- **Unsolved Science** ([unsolvedscience.org](https://unsolvedscience.org), repository
+  `Okidoki9903/unsolved-science`),
+- **Left to Solve** ([lefttosolve.com](https://lefttosolve.com), repository
+  `lefttosolve2/open-math-agents`).
+
+The files were written with AI assistance (Anthropic's Claude models, working in Claude Code) and
+are checked by the Lean kernel. Nothing here has been peer reviewed.
+
+**Status on 30 November 2026.** Every item below is an open pull request. None of them has been
+merged yet. The pull request links show the current state.
+
+## What is in here, and what it is not
+
+Most of this repository is **formalization of results that are already published**. Those files
+contain no new mathematics; the credit for each result belongs to the authors cited in its
+`SOLUTION.md`. A smaller part is our own work. The two kinds are kept apart below.
+
+### Our own results
+
+| Item | What the Lean file proves | Pull request |
+|---|---|---|
+| [Price of Asynchrony](unsolved-science/ARXP-30015-price-of-asynchrony) (ARXP-30015) | One of the seven problems in Aksoy et al., *Seven open problems in applied combinatorics* (arXiv:2303.11464). Both questions are answered no: 2 × 2 examples whose delayed iteration matrix has spectral radius above 1. We found no published answer to this fixed-delay question and do not claim that none exists. The other six problems are not addressed. | [#1034](https://github.com/Okidoki9903/unsolved-science/pull/1034) |
+| [Ellipsoid reduction](unsolved-science/ARXM-30156-problem-2.5-ellipsoid) (ARXM-30156, Problem 2.5) | A reduction, not a solution: Smarandache's Problem 2.5 (polyhedra circumscribed to an ellipsoid) is equivalent to Problem 2.4 (a sphere), by an affine map. Problem 2.4 itself stays open. | [#1489](https://github.com/Okidoki9903/unsolved-science/pull/1489) |
+| [Otto conjugacy, finite semigroups](unsolved-science/ARXM-30104-finite-otto-conjugacy) (ARXM-30104) | A replication. Another contributor's proof of the same answer was merged first; this is a second, separately written Lean proof that no finite semigroup has `∼o` a congruence with a non-cancellative quotient. | [#1110](https://github.com/Okidoki9903/unsolved-science/pull/1110) |
+| [mo-394655](left-to-solve/mo-394655.lean) | For squarefree `d ≡ 1 (mod 4)`, the continued fraction of `⌊√d⌋ + √d` gives a fundamental unit of `ℤ[√d]` (a MathOverflow question, as formalized on the site by another contributor). The mathematics is classical; the Lean proof is ours. | [#139932](https://github.com/lefttosolve2/open-math-agents/pull/139932) |
+| [mo-326838](left-to-solve/mo-326838.lean) | A disproof of a variant of Sion's minimax theorem without compactness, as formalized on the site by another contributor: a counterexample in `c₀` and its dual. | [#136569](https://github.com/lefttosolve2/open-math-agents/pull/136569) |
+| [mo-284804](left-to-solve/mo-284804.lean) | A nine-line proof that adding a residue coprime to `n` reaches every residue within `n` steps. | [#134685](https://github.com/lefttosolve2/open-math-agents/pull/134685) |
+| [21 shorter proofs](left-to-solve/shorter-proofs) | Shorter replacements (5 to 17 lines) for statements that already had an accepted proof by someone else. They solve nothing new. | 21 pull requests, #133217 to #136588 |
+| [A110312 statement](left-to-solve/statement-oeis-a110312.lean) | A statement, not a proof: the conjectured values of OEIS A110312 (dissecting a regular polygon into a square), written as a Lean theorem to be proved. | [#111422](https://github.com/lefttosolve2/open-math-agents/pull/111422) |
+
+### Formalizations of published results
+
+Each folder holds the Lean file and a `SOLUTION.md` that quotes the problem, cites the paper, lists
+what is proved theorem by theorem, and says what is **not** formalized.
+
+| Entry | Published result that is formalized | Pull request |
+|---|---|---|
+| [FORM-20302](unsolved-science/FORM-20302-fuzzy-filters) | Liu, Liu and Xu's negative answer to the Jun–Shim–Lele problem on fuzzy filters of BCI-algebras. | [#1478](https://github.com/Okidoki9903/unsolved-science/pull/1478) |
+| [FORM-20663](unsolved-science/FORM-20663-feng-qi-inequality) | H.-N. Shi's solution of Feng Qi's open problem on `exp` of a sum and power sums. | [#1557](https://github.com/Okidoki9903/unsolved-science/pull/1557) |
+| [FORM-20388](unsolved-science/FORM-20388-vertex-magic-labelings) | The answer stated by Marimuthu and Kumar (constructions by Holden, McQuillan and McQuillan): graphs `(2t−1)C₃ ∪ C₄` and `(2t)C₃ ∪ C₅` can have E-super vertex magic labelings. Only one graph from each family is checked, not the whole families. | [#1672](https://github.com/Okidoki9903/unsolved-science/pull/1672) |
+| [FORM-20119](unsolved-science/FORM-20119-riordan-involutions) | Cheon and Kim's answers to Shapiro's questions on involutions in the Riordan group. | [#1725](https://github.com/Okidoki9903/unsolved-science/pull/1725) |
+| [FORM-20265](unsolved-science/FORM-20265-g-drazin-partial-order) | Ferreyra, Lattanzi, Levis and Thome: `B{GD} ⊆ A{GD}` does not imply `A ≤GD B` (G-Drazin partial order), with their counterexamples for every size `n ≥ 3`. | [#1767](https://github.com/Okidoki9903/unsolved-science/pull/1767) |
+| [FORM-20738](unsolved-science/FORM-20738-t-norms-strong-negations) | Ghiselli Ricci's answer to Jayaram's two problems: an Archimedean t-subnorm with involutive associated negation is left-continuous and conditionally cancellative. | [#1779](https://github.com/Okidoki9903/unsolved-science/pull/1779) |
+| [FORM-20213](unsolved-science/FORM-20213-type-2-t-norms) | Wu and Chen's negative answer on convolution t-norms for type-2 fuzzy sets (their Theorems 21 and 22). | [#1781](https://github.com/Okidoki9903/unsolved-science/pull/1781) |
+| [FORM-20547](unsolved-science/FORM-20547-pseudo-bck-filters) | Wang Wei: in pseudo BCK algebras, implicative pseudo-filters and Boolean filters coincide (Theorems 4.3 to 4.5). | [#1782](https://github.com/Okidoki9903/unsolved-science/pull/1782) |
+| [ARXP-30056](unsolved-science/ARXP-30056-hyper-zagreb-index) | Das and Bera's maximum of the hyper-Zagreb index for a given vertex connectivity (Theorem 2.5) and independence number (Theorem 2.2). Their edge-connectivity theorem is not formalized. | [#1794](https://github.com/Okidoki9903/unsolved-science/pull/1794) |
+
+## Checking the files
+
+**`unsolved-science/`.** Every Lean file starts with `import Mathlib` and imports nothing else.
+Inside any Lean project that depends on Mathlib:
+
+```bash
+lake env lean unsolved-science/FORM-20265-g-drazin-partial-order/GDrazinConverse.lean
+```
+
+They were developed with Lean 4.33.1 and Mathlib v4.33.1. The site's own check compiles them with
+Lean 4.36.0 and Mathlib v4.36.0 and audits the axioms; all twelve pass it. No file uses `sorry`, and
+the only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+**`left-to-solve/`.** Each file imports a statement module `OMAStatements.S_<id>` from the Left to
+Solve repository and proves `OMA.solution` (or `OMA.disproof`) against it, so it does not compile on
+its own. Check it with that repository's `tools/check.sh proofs/<id>.lean`. The statement for
+mo-394655 was still an open pull request there when this was written.
+
+## What a machine check does and does not show
+
+Lean guarantees that each theorem follows from its stated hypotheses. It does not guarantee that a
+Lean statement says what a paper's sentence means. For that, each `SOLUTION.md` has a section on
+reading choices and limits, and the definitions were compared with the source by hand. If you find
+a statement that does not match its source, please open an issue.
+
+## License
+
+No license has been chosen yet.

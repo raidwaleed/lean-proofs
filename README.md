@@ -51,7 +51,29 @@ otherwise.
   (MathSciNet). For Fibonacci cubes and even `k`, the formula is the conjecture printed by Mbirika
   and Spilker with its two cases interchanged; for Lucas cubes the printed conjecture is replaced.
   Z. He's preprint of 30 November 2026 (doi:10.5281/zenodo.24669514) showed that the printed
-  formulas fail and is credited in the paper. Powers `n ≥ 6` are open.
+  formulas fail and is credited in the paper. For powers `n ≥ 6` see the next item.
+- **Odd powers in general (added 2 December 2026).** For every odd `p ≥ 3` and `X = F` or `L` we
+  conjecture
+
+      𝒢ᵖ_X(k) = 𝒢¹_X(k) · Gain / Loss,
+
+  where `𝒢¹_F = 𝓕`, `𝒢¹_L = 𝓛`, `α(q)` is the rank of apparition of the prime `q` in the Fibonacci
+  numbers, `π_X(q)` is the period of `X` modulo `q`, and
+  - `Loss` is the product of the odd primes `q` with `α(q) ≡ 2 (mod 4)`, `α(q) ∣ k` and
+    `(p mod (q − 1)) ≥ α(q)/2`, times `2` when `6 ∣ k`;
+  - `Gain` is the product, over the primes `q ∣ p` with `α(q) ≢ 2 (mod 4)` and `π_X(q) ∣ k`, of
+    `q^(v_q(p))`.
+
+  For `p = 3` and `p = 5` this is the machine-checked theorem above. Status of the rest, kept
+  separate on purpose:
+  - **Proved on paper with exact computation, not machine-checked and not reviewed:** every odd
+    `p ≤ 53`, all `k`, both sequences; see [PROOF_ODD.md](fibonacci-power-gcd/PROOF_ODD.md)
+    (Theorems A–F reduce each `p` to finitely many primes; the per-`p` table is in its §6).
+  - **Conjecture:** all odd `p ≥ 55`. The cases `p = 55, 57, 59, 61` are open only at the prime 11.
+  - **Numerical evidence:** 47,082,092 prime-by-prime valuation tests for odd `p ≤ 101` with no
+    mismatch ([checks/odd/oddcheck_101.out](fibonacci-power-gcd/checks/odd/oddcheck_101.out)),
+    besides brute-force comparison for small `k`.
+  Even powers `n ≥ 6` are open.
 - **Not peer reviewed.** The work was done with substantial AI assistance (Claude, by Anthropic).
   If you know of earlier work, or find an error, please open an issue.
 - **Checks.** [checks/](fibonacci-power-gcd/checks) holds the Python scripts that test the formulas

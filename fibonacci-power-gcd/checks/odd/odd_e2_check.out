@@ -1,0 +1,18 @@
+loss prime 11: alpha=10 pi_F=10 pi_L=10 ok
+loss prime 19: alpha=18 pi_F=18 pi_L=18 ok
+loss prime 29: alpha=14 pi_F=14 pi_L=14 ok
+loss prime 31: alpha=30 pi_F=30 pi_L=30 ok
+loss prime 59: alpha=58 pi_F=58 pi_L=58 ok
+loss prime 101: alpha=50 pi_F=50 pi_L=50 ok
+loss prime 139: alpha=46 pi_F=46 pi_L=46 ok
+loss prime 151: alpha=50 pi_F=50 pi_L=50 ok
+loss prime 199: alpha=22 pi_F=22 pi_L=22 ok
+loss prime 211: alpha=42 pi_F=42 pi_L=42 ok
+loss prime 461: alpha=46 pi_F=46 pi_L=46 ok
+loss prime 521: alpha=26 pi_F=26 pi_L=26 ok
+loss prime 3571: alpha=34 pi_F=34 pi_L=34 ok
+loss prime 5779: alpha=54 pi_F=54 pi_L=54 ok
+loss prime 9349: alpha=38 pi_F=38 pi_L=38 ok
+loss prime 19489: alpha=58 pi_F=58 pi_L=58 ok
+loss prime 3010349: alpha=62 pi_F=62 pi_L=62 ok
+higher-level tests: 204, all agree

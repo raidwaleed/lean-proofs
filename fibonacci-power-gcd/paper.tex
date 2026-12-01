@@ -21,6 +21,7 @@
 \author{Raidh Shaaz Waleed}
 \date{December 2026}
 
+\emergencystretch=3em
 \begin{document}
 
 \begin{abstract}
@@ -128,19 +129,18 @@ Theorem~\ref{thm:main} gives the correct value.
 
 Theorem~\ref{thm:main}, with windows starting at $n\ge0$, has been formalised in Lean~4 with
 Mathlib, for both sequences and every $k$, without any unproved step; see Section~\ref{sec:lean}. Corollaries~\ref{cor:closed}
-and~\ref{cor:MS} are proved here on paper only. We do not address powers $n\ge4$.
+and~\ref{cor:MS} are proved here on paper only. Fourth powers are treated in a separate file (see Remark~1 in Section~7); powers $n\ge5$
+are not addressed.
 
 \section{Notation and basic lemmas}
 
 Let $G$ be $F$ or $L$, fix $k\ge1$, and put $(y_0,y_1)=(G_0,G_1)$. Define
-\[
-  W(n)=\sum_{i=n}^{n+k-1}G_i^3,\quad X_n=G_{n+k},\quad Z_n=X_n-G_n,\quad
-  D_n=W(n+1)-W(n)=X_n^3-G_n^3,
-\]
-\[
-  Q(y,z)=3y^2+3yz+z^2,\quad \Psi(x,y)=3xy^2-3x^3-y^3,\quad c(x,y)=y^2-xy-x^2,\quad
-  \varepsilon=(-1)^k .
-\]
+\begin{gather*}
+  W(n)=\sum_{i=n}^{n+k-1}G_i^3,\qquad X_n=G_{n+k},\qquad Z_n=X_n-G_n,\\
+  D_n=W(n+1)-W(n)=X_n^3-G_n^3,\\
+  Q(y,z)=3y^2+3yz+z^2,\qquad \Psi(x,y)=3xy^2-3x^3-y^3,\\
+  c(x,y)=y^2-xy-x^2,\qquad \varepsilon=(-1)^k .
+\end{gather*}
 The sequence $Z$ satisfies the Fibonacci recurrence. Also $D_n=Z_nQ(G_n,Z_n)$, and
 $g:=\gcd(Z_1,Z_2)=\gcd(Z_0,Z_1)$ equals $\mathcal F(k)$ or $\mathcal L(k)$.
 
@@ -381,11 +381,14 @@ above for $k\le400$. The scripts are distributed with the Lean file.
 
 The file \texttt{FibCubesGcd.lean} (about 900 lines; only \texttt{import Mathlib}~\cite{Mathlib}) proves, for
 all $k,d\in\mathbb N$,
+{\small
 \begin{verbatim}
 theorem fib_cubes_gcd (k d : ℕ) :
   (∀ n, d ∣ ∑ i ∈ Finset.Ico n (n + k), Nat.fib i ^ 3) ↔
-    d ∣ baseF k * 3 ^ (if 8 ∣ k then 1 else 0) / 2 ^ (if 6 ∣ k then 1 else 0)
+    d ∣ baseF k * 3 ^ (if 8 ∣ k then 1 else 0)
+          / 2 ^ (if 6 ∣ k then 1 else 0)
 \end{verbatim}
+}
 with \texttt{baseF k = Nat.gcd (fib (k+1) - 1) (fib (k+2) - 1)}, together with the same
 statement \texttt{luc\_cubes\_gcd} for Lucas numbers.
 
@@ -418,8 +421,8 @@ Corollaries~\ref{cor:closed} and~\ref{cor:MS} are not formalised.
     \item the exact sum identity of Lemma~\ref{lem:sum};
     \item the alternating invariant $c$.
   \end{itemize}
-  The first two hold for any sequence with $G_{n+2}=G_{n+1}+G_n$. We have not attempted fourth
-  or higher powers.
+  The first two hold for any sequence with $G_{n+2}=G_{n+1}+G_n$. Powers $n\ge5$ remain
+  open.
 \end{enumerate}
 
 \subsection*{Acknowledgements}

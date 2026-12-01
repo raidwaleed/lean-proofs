@@ -14,6 +14,46 @@ are checked by the Lean kernel. Nothing here has been peer reviewed.
 **Status on 30 November 2026.** Every item below is an open pull request. None of them has been
 merged yet. The pull request links show the current state.
 
+## New result: the gcd of sums of consecutive Fibonacci and Lucas cubes and fourth powers
+
+Folder: [fibonacci-power-gcd](fibonacci-power-gcd). First published here on 2 December 2026.
+
+For `k ≥ 1`, take all sums of `k` consecutive cubes `F_n³ + ⋯ + F_{n+k-1}³` of Fibonacci numbers
+and ask for their greatest common divisor; likewise for Lucas numbers and for fourth powers.
+Mbirika and Spilker asked for these values in Question 6.1 of *GCD of sums of k consecutive
+squares of generalized Fibonacci numbers* (Fibonacci Quart. 60 (2022)).
+
+| Power | Sequence | gcd of all sums of `k` consecutive powers |
+|---|---|---|
+| 3 | Fibonacci | `𝓕(k) · 3^[8 ∣ k] / 2^[6 ∣ k]` |
+| 3 | Lucas | `𝓛(k) · 3^[8 ∣ k] / 2^[6 ∣ k]` |
+| 4 | Lucas | `gcd(6k, F_k)` |
+| 4 | Fibonacci | `gcd(6k, F_k) / gcd(5, k)` |
+
+Here `𝓕(k) = gcd(F_{k+1} − 1, F_{k+2} − 1)` and `𝓛(k) = gcd(L_{k+1} − 1, L_{k+2} − 3)` are the
+values for first powers found by Guyer and Mbirika (2021), and `[P]` is 1 if `P` holds and 0
+otherwise.
+
+- **Machine-checked.** All four formulas are proved for every `k` in Lean 4 with Mathlib:
+  [FibCubesGcd.lean](fibonacci-power-gcd/FibCubesGcd.lean) (`fib_cubes_gcd`, `luc_cubes_gcd`) and
+  [FourthPowersGcd.lean](fibonacci-power-gcd/FourthPowersGcd.lean) (`fib_fourth_gcd`,
+  `luc_fourth_gcd`). Each file imports only Mathlib, has no `sorry`, and `#print axioms` lists
+  only `propext`, `Classical.choice` and `Quot.sound` (Lean 4.33.1).
+- **Paper.** [paper.md](fibonacci-power-gcd/paper.md) / [paper.tex](fibonacci-power-gcd/paper.tex)
+  cover the cubes; [PROOF.md](fibonacci-power-gcd/PROOF.md) and
+  [PROOF4.md](fibonacci-power-gcd/PROOF4.md) give the full paper proofs for cubes and fourth
+  powers. The paper's Corollaries 2 and 3 are proved on paper only.
+- **Novelty.** To our knowledge these formulas have not appeared before; see
+  [LITERATURE.md](fibonacci-power-gcd/LITERATURE.md) for what was searched and what could not be
+  (MathSciNet). For Fibonacci cubes and even `k`, the formula is the conjecture printed by Mbirika
+  and Spilker with its two cases interchanged; for Lucas cubes the printed conjecture is replaced.
+  Z. He's preprint of 30 November 2026 (doi:10.5281/zenodo.24669514) showed that the printed
+  formulas fail and is credited in the paper. Powers `n ≥ 5` are open.
+- **Not peer reviewed.** The work was done with substantial AI assistance (Claude, by Anthropic).
+  If you know of earlier work, or find an error, please open an issue.
+- **Checks.** [checks/](fibonacci-power-gcd/checks) holds the Python scripts that test the formulas
+  and each lemma numerically.
+
 ## What is in here, and what it is not
 
 Most of this repository is **formalization of results that are already published**. Those files

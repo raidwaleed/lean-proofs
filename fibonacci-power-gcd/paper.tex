@@ -1,0 +1,453 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsmath,booktabs,url}
+\usepackage{newunicodechar}
+% Unicode characters used in the Lean excerpt (pdflatex)
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∣}{\ensuremath{\mid}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb{N}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Iv}[1]{[\,#1\,]}
+\DeclareMathOperator{\lcm}{lcm}
+
+\title{The GCD of sums of $k$ consecutive Fibonacci and Lucas cubes}
+\author{Raidh Shaaz Waleed}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For $k\ge1$ let $\mathcal F^3(k)$ be the greatest common divisor of all sums
+$F_n^3+F_{n+1}^3+\dots+F_{n+k-1}^3$ $(n\ge0)$ of $k$ consecutive Fibonacci cubes, and let
+$\mathcal L^3(k)$ be the same for Lucas numbers. Mbirika and Spilker asked (Question~6.1 of
+their 2022 paper on squares) for these values and conjectured formulas for even $k$. A recent
+preprint of He shows that the formulas as printed fail. We prove that
+\[
+  \mathcal F^3(k)=\mathcal F(k)\cdot\frac{3^{\Iv{8\mid k}}}{2^{\Iv{6\mid k}}},\qquad
+  \mathcal L^3(k)=\mathcal L(k)\cdot\frac{3^{\Iv{8\mid k}}}{2^{\Iv{6\mid k}}}
+\]
+for every $k\ge1$. Here $\mathcal F(k)$ and $\mathcal L(k)$ are the gcds of sums of $k$
+consecutive Fibonacci and Lucas numbers determined by Guyer and Mbirika. For even $k$ the
+Fibonacci formula is the printed conjecture with its two cases interchanged. For Lucas numbers
+the analogous repairs we tested fail. Both statements are formalised and checked in
+Lean~4 with Mathlib.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $F_0=0$, $F_1=1$, $L_0=2$, $L_1=1$, and $X_{n+2}=X_{n+1}+X_n$ for $X\in\{F,L\}$. For
+$k\ge1$ write
+\[
+  \mathcal X^m(k)=\gcd\Bigl\{\textstyle\sum_{i=n}^{n+k-1}X_i^m : n\ge0\Bigr\},\qquad
+  \mathcal X(k)=\mathcal X^1(k).
+\]
+The cited papers start windows at $n\ge1$; this gives the same gcd. The window sums satisfy
+linear recurrences with constant term $\pm1$: of order~$2$ for $m=1$, and of order~$4$ for
+$m=3$~\cite[Thm.~1]{He}. So any run of consecutive windows generates the same ideal.
+
+Guyer and Mbirika~\cite{GM} proved that
+\[
+  \mathcal F(k)=\gcd(F_{k+1}-1,\,F_{k+2}-1),\qquad
+  \mathcal L(k)=\gcd(L_{k+1}-1,\,L_{k+2}-3)
+\]
+(Corollaries~3.2 and~3.3 of~\cite{GM}). They also gave closed forms
+(\cite[Table~1]{GM}):
+
+\begin{itemize}
+  \item $\mathcal F(k)=F_{k/2}$ and $\mathcal L(k)=5F_{k/2}$ if $4\mid k$;
+  \item $\mathcal F(k)=\mathcal L(k)=L_{k/2}$ if $k\equiv2\pmod 4$;
+  \item $\mathcal F(k)=\mathcal L(k)=2$ if $k\equiv3\pmod 6$;
+  \item $\mathcal F(k)=\mathcal L(k)=1$ if $k\equiv\pm1\pmod6$.
+\end{itemize}
+
+Mbirika and Spilker~\cite{MS} treated squares. In Section~6.1 of~\cite{MS} they asked about
+higher powers. Their Question~6.1 says that the natural guess
+$\mathcal G^n(k)=\gcd(G^n_{k+1}-G^n_1,\,G^n_{k+2}-G^n_2)$ ``does not appear to be true even in
+the case of $n=3$''. It then proposes, for even $k$, the conjectures
+\begin{align*}
+  \mathcal F^3(k)&=\begin{cases}\gcd(F_{k+1}^3-1,F_{k+2}^3-1),&6\mid k,\\
+  \tfrac12\gcd(F_{k+1}^3-1,F_{k+2}^3-1),&6\nmid k,\end{cases}\\
+  \mathcal L^3(k)&=\begin{cases}\gcd(L_{k+1}^3-1,L_{k+2}^3-9),&6\mid k,\\
+  \tfrac12\gcd(L_{k+1}^3-1,L_{k+2}^3-9),&6\nmid k,\end{cases}
+\end{align*}
+and asks whether they can be proved and extended to powers $n\ge4$.
+
+In a preprint posted on 30 November 2026, He~\cite{He} proved two things about these
+conjectures. First, the cube windows satisfy a linear recurrence of order four with
+characteristic polynomial $(x^2-4x-1)(x^2+x-1)$, so their gcd is the gcd of the first four
+windows. Second, both printed formulas fail in both branches. For $6\nmid k$ the quantity
+inside the half is odd. For $6\mid k$ there are explicit counterexamples, such as
+$\mathcal F^3(6)=2\ne4$ and $\mathcal L^3(12)=20\ne2$. He does not propose a corrected
+formula. To our knowledge no correct formula for $\mathcal F^3(k)$ or $\mathcal L^3(k)$ has
+been published. A separate formalisation of Question~6.2 of~\cite{MS}, the scaling by the
+gcd of the seeds, records Question~6.1 as unresolved~\cite{OI}. Mbirika, Schrader and
+Spilker~\cite{MSS} study the analogous gcds for Pell-type sequences; for $m\ge2$ they give
+only partial results.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge1$,
+\[
+  \mathcal F^3(k)=\mathcal F(k)\,\frac{3^{\Iv{8\mid k}}}{2^{\Iv{6\mid k}}}
+  \quad\text{and}\quad
+  \mathcal L^3(k)=\mathcal L(k)\,\frac{3^{\Iv{8\mid k}}}{2^{\Iv{6\mid k}}},
+\]
+where $\Iv{P}$ is $1$ if $P$ holds and $0$ otherwise. The quotients are integers. Equivalently,
+with $g=\mathcal F(k)$ or $g=\mathcal L(k)$, the cube gcd is $g\cdot3^{\Iv{3\mid g}}/2^{\Iv{4\mid g}}$.
+\end{theorem}
+
+\begin{corollary}[closed forms]\label{cor:closed}
+\begin{itemize}
+  \item If $4\mid k$: $\mathcal F^3(k)=F_{k/2}\,3^{\Iv{8\mid k}}/2^{\Iv{12\mid k}}$ and
+  $\mathcal L^3(k)=5F_{k/2}\,3^{\Iv{8\mid k}}/2^{\Iv{12\mid k}}$.
+  \item If $k\equiv2\pmod4$: $\mathcal F^3(k)=\mathcal L^3(k)=L_{k/2}/2^{\Iv{k\equiv 6\ (12)}}$.
+  \item For odd $k$: $\mathcal F^3(k)=\mathcal L^3(k)=2$ if $3\mid k$, and $1$ otherwise.
+\end{itemize}
+\end{corollary}
+
+\begin{corollary}[the Fibonacci conjecture, corrected]\label{cor:MS}
+For every even $k\ge2$,
+\[
+  \mathcal F^3(k)=\gcd(F_{k+1}^3-1,F_{k+2}^3-1)\big/2^{\Iv{6\mid k}}.
+\]
+This is the Fibonacci formula of~\cite[Question~6.1]{MS} with the conditions ``$6\mid k$'' and
+``$6\nmid k$'' interchanged.
+\end{corollary}
+
+For Lucas numbers the analogous repairs fail. We tested the cases as printed or interchanged,
+with $9$ or with $L_2^3=27$. For instance, with $27$ and the cases interchanged, at $k=22$ we
+have $\gcd(L_{23}^3-1,L_{24}^3-27)=1393=7\cdot199$, while $\mathcal L^3(22)=199$.
+Theorem~\ref{thm:main} gives the correct value.
+
+Theorem~\ref{thm:main}, with windows starting at $n\ge0$, has been formalised in Lean~4 with
+Mathlib, for both sequences and every $k$, without any unproved step; see Section~\ref{sec:lean}. Corollaries~\ref{cor:closed}
+and~\ref{cor:MS} are proved here on paper only. We do not address powers $n\ge4$.
+
+\section{Notation and basic lemmas}
+
+Let $G$ be $F$ or $L$, fix $k\ge1$, and put $(y_0,y_1)=(G_0,G_1)$. Define
+\[
+  W(n)=\sum_{i=n}^{n+k-1}G_i^3,\quad X_n=G_{n+k},\quad Z_n=X_n-G_n,\quad
+  D_n=W(n+1)-W(n)=X_n^3-G_n^3,
+\]
+\[
+  Q(y,z)=3y^2+3yz+z^2,\quad \Psi(x,y)=3xy^2-3x^3-y^3,\quad c(x,y)=y^2-xy-x^2,\quad
+  \varepsilon=(-1)^k .
+\]
+The sequence $Z$ satisfies the Fibonacci recurrence. Also $D_n=Z_nQ(G_n,Z_n)$, and
+$g:=\gcd(Z_1,Z_2)=\gcd(Z_0,Z_1)$ equals $\mathcal F(k)$ or $\mathcal L(k)$.
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item[(a)] An integer $m$ divides every $Z_n$ if and only if $m\mid g$.
+\item[(b)] $m$ divides every $W(n)$ if and only if $m\mid W(0)$ and $m\mid D_n$ for all $n$.
+\item[(c)] $\sum_{i=n}^{n+k-1}G_i=Z_{n+1}$. Hence $\mathcal G(k)=g$, which re-proves
+\cite[Thm.~3.1]{GM} for $F$ and $L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) holds because $Z_0,Z_1$ generate all $Z_n$ through the recurrence. (b) follows from
+$W(n)=W(0)+D_0+\dots+D_{n-1}$. (c) follows by induction on $k$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+Every sequence with $G_{n+2}=G_{n+1}+G_n$ satisfies
+$2\sum_{i<k}G_i^3=\Psi(G_k,G_{k+1})-\Psi(G_0,G_1)$.
+\end{lemma}
+\begin{proof}
+Use induction on $k$. The step is the identity $\Psi(y,x+y)-\Psi(x,y)=2x^3$.
+\end{proof}
+
+\begin{lemma}\label{lem:inv}
+$c(G_{n+1},G_{n+2})=-c(G_n,G_{n+1})$. Hence $c(X_0,X_1)=\varepsilon\,c(y_0,y_1)$, with
+$c(0,1)=1$ and $c(2,1)=-5$.
+\end{lemma}
+
+Writing $X_i=y_i+Z_i$ for $i=0,1$, Lemma~\ref{lem:sum} gives
+\begin{equation}\label{eq:split}
+  2W(0)=3\bigl[Z_0\bigl(X_1^2-(X_0^2+X_0y_0+y_0^2)\bigr)+Z_1y_0(X_1+y_1)\bigr]-Z_1Q(y_1,Z_1).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:lin}
+  2W(0)=(3y_1^2-9y_0^2)Z_0+(6y_0y_1-3y_1^2)Z_1+R(Z_0,Z_1),
+\end{equation}
+where every monomial of $R$ has degree at least $2$ in $Z_0,Z_1$. In particular,
+\eqref{eq:split} and Lemma~\ref{lem:basic} give the following.
+
+\begin{lemma}[Consequence A]\label{lem:A}
+If $m\mid g$, then $m$ divides $2W(0)$ and every $D_n$. If moreover $m$ is odd, then $m$
+divides every window.
+\end{lemma}
+
+\begin{lemma}\label{lem:local}
+Let $y,z\in\mathbb Z$ and $e\ge1$.
+\begin{enumerate}
+\item[(V2)] If $y$ is odd, then $Q(y,z)$ is odd. Hence $2^e\mid zQ(y,z)\iff2^e\mid z$.
+\item[(V3)] If $3\nmid y$, then $3^e\mid zQ(y,z)\iff(3\mid z$ and $3^{e-1}\mid z)$.
+\item[(V5)] If $5\nmid y$, then $5\nmid Q(y,z)$. Hence $5^e\mid zQ(y,z)\iff 5^e\mid z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(V2) Modulo $2$ we have $Q\equiv y^2+yz+z^2$.
+
+(V3) If $3\nmid z$, then $zQ\equiv z^3\not\equiv0\pmod 3$. If $z=3t$, then
+$zQ=9t(y^2+3yt+3t^2)$, and the bracket is prime to $3$.
+
+(V5) We have $4Q=3(2y+z)^2+z^2$, and $3$ is not a square modulo $5$.
+\end{proof}
+
+\begin{lemma}\label{lem:res}
+In both cases:
+\begin{enumerate}
+\item[(i)] $2\mid g\iff3\mid k$;
+\item[(ii)] $3\mid g\iff8\mid k$;
+\item[(iii)] if $k\equiv3\pmod 6$, then $Z_0\equiv2$ and $Z_2\equiv0\pmod4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:basic}(a), applied with $k$ replaced by a period $P$, $G$ is periodic modulo
+$m$ with period $P$ whenever $m\mid G_P-G_0$ and $m\mid G_{P+1}-G_1$. This applies to
+$(m,P)=(2,3)$, $(4,6)$ and $(3,8)$; for $F$ the relevant values are $(2,2)$, $(8,12)$ and
+$(21,33)$, and for $L$ they are $(2,6)$, $(16,28)$ and $(45,75)$. So $Z_j(k)$ modulo $m$
+depends only on $k$ modulo $P$, and (i)--(iii) reduce to finitely many checks.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Let $N=g\,3^{\Iv{8\mid k}}/2^{\Iv{6\mid k}}$; by Lemma~\ref{lem:res}(i), $2\mid g$ when
+$6\mid k$, so $N$ is an integer. Since $N\,2^{\Iv{6\mid k}}=g\,3^{\Iv{8\mid k}}$, it suffices to
+prove, for every prime power $q=p^e$ with $e\ge1$:
+\[
+  (\star)\qquad q\text{ divides every }W(n)\iff q\,2^{\Iv{6\mid k}}\mid g\,3^{\Iv{8\mid k}}.
+\]
+For $p\ge5$ the right-hand side reads $q\mid g$; for $p=3$ it reads $3^e\mid g\,3^{\Iv{8\mid k}}$;
+for $p=2$ it reads $2^{e+\Iv{6\mid k}}\mid g$.
+
+\subsection{$p\ge5$ for $F$; $p\ge7$ for $L$}
+The direction $\Leftarrow$ is Lemma~\ref{lem:A}. For $\Rightarrow$, put $x=X_0$, $x'=X_1$.
+Then $X_2=x+x'$, $X_3=x+2x'$, and
+\[
+  D_3+D_0-6D_1-2D_2=6\,(xx'^2-y_0y_1^2).
+\]
+As $\gcd(q,6)=1$, we get $q\mid xx'^2-y_0y_1^2$; also $q\mid D_1=x'^3-1$.
+
+\emph{Case $F$.} Here $q\mid xx'^2$, so $q\mid x=x'(xx'^2)-x(x'^3-1)$. By Lemma~\ref{lem:inv},
+$x'^2\equiv\varepsilon\pmod q$, so
+\[
+  x'-\varepsilon=\varepsilon\bigl[x'(\varepsilon-x'^2)+(x'^3-1)\bigr]\equiv0 .
+\]
+Then $q\mid x'^2-1$ and $q\mid x'^2-\varepsilon$, so $q\mid1-\varepsilon$. As $q\nmid2$, this
+forces $\varepsilon=1$ and $x'\equiv1$. Hence $q$ divides $Z_0=x$ and $Z_1=x'-1$, so $q\mid g$.
+
+\emph{Case $L$.} Here $q\mid xx'^2-2$, hence $q\mid t:=x-2x'=x'(xx'^2-2)-x(x'^3-1)$.
+Lemma~\ref{lem:inv} reads $x'^2-xx'-x^2=-5\varepsilon$, which gives
+$5(x'^2-\varepsilon)=-5x't-t^2\equiv0$. Since $p\ne5$, $x'^2\equiv\varepsilon$, and as before
+$\varepsilon=1$ and $x'\equiv1$. Then $Z_0=x-2=t+2(x'-1)\equiv0$ and $Z_1\equiv0$.
+
+\subsection{$p=5$ for $L$}
+$\Leftarrow$ is Lemma~\ref{lem:A}. For $\Rightarrow$: $L_0=2$ and $L_1=1$ are prime to $5$.
+By (V5), $5^e\mid D_0,D_1$ gives $5^e\mid Z_0,Z_1$.
+
+\subsection{$p=3$}
+Take $(n_1,n_2)=(1,2)$ for $F$ and $(0,1)$ for $L$. Then $3\nmid G_{n_i}$ and
+$\gcd(Z_{n_1},Z_{n_2})=g$.
+
+($\Rightarrow$) By (V3), $3\mid g$ and $3^{e-1}\mid g$. Hence $8\mid k$ by
+Lemma~\ref{lem:res}(ii), and $3^e\mid 3g$.
+
+($\Leftarrow$) If $8\nmid k$, then $3^e\mid g$ contradicts Lemma~\ref{lem:res}(ii). If $8\mid k$,
+let $f=\max(1,e-1)$, so that $3^f\mid Z_n$ for all $n$.
+\begin{itemize}
+  \item Since $3\mid Z_n$ implies $3\mid Q(G_n,Z_n)$, we get $3^{f+1}\mid D_n$.
+  \item In~\eqref{eq:split} the bracket is divisible by $3^f$, and $3^{f+1}\mid Z_1Q(y_1,Z_1)$.
+  So $3^{f+1}\mid 2W(0)$.
+\end{itemize}
+As $f+1\ge e$, Lemma~\ref{lem:basic}(b) applies.
+
+\subsection{$p=2$}
+In both cases $y_0$ is even, $y_1$ is odd, and $G_1,G_2$ are odd. So by (V2):
+\[
+  2^e\mid D_1,D_2\iff 2^e\mid g.
+\]
+
+\begin{lemma}\label{lem:7}
+If $e\ge1$ and $2^e\mid g$, then $2^e\mid W(0)\iff2^{e+1}\mid Z_0+Z_1$.
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:lin}, $R\equiv0\pmod{2^{2e}}$ and both linear coefficients are odd.
+\end{proof}
+
+\begin{lemma}\label{lem:8}
+If $k$ is even, $e\ge1$ and $2^e\mid g$, then $2^{e+1}\mid Z_0$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:inv}, $c(y+Z)=c(y)$. Expanding,
+\[
+  (-y_1-2y_0)Z_0+(2y_1-y_0)Z_1+c(Z_0,Z_1)=0 ,
+\]
+where the first coefficient is odd and the second is even. Dividing by $2^e$ shows that
+$Z_0/2^e$ is even.
+\end{proof}
+
+($\Rightarrow$) We have $2^e\mid g$, and $2^{e+1}\mid Z_0+Z_1$ by Lemma~\ref{lem:7}.
+\begin{itemize}
+  \item If $k$ is even, Lemma~\ref{lem:8} gives $2^{e+1}\mid Z_0,Z_1$, so $2^{e+1}\mid g$. Then
+  $3\mid k$ by Lemma~\ref{lem:res}(i), so $6\mid k$, which is what is required.
+  \item If $k$ is odd, then $6\nmid k$ and $2^e\mid g$ is what is required.
+\end{itemize}
+
+($\Leftarrow$)
+\begin{itemize}
+  \item If $6\mid k$, then $2^{e+1}\mid g$, and Lemma~\ref{lem:7} applies.
+  \item If $6\nmid k$, then $2^e\mid g$ forces $3\mid k$, so $k\equiv3\pmod 6$. By
+  Lemma~\ref{lem:res}(iii), $4\nmid Z_0$, so $e=1$; and $4\mid Z_0+Z_1$, so Lemma~\ref{lem:7}
+  applies.
+\end{itemize}
+This proves $(\star)$ and Theorem~\ref{thm:main}.\qed
+
+\section{Proofs of the corollaries}
+
+\emph{Corollary~\ref{cor:closed}} follows from Theorem~\ref{thm:main} and
+\cite[Table~1]{GM}. If $4\mid k$, then $6\mid k\iff12\mid k$. If $k\equiv2\pmod 4$, then
+$8\nmid k$ and $6\mid k\iff k\equiv 6\pmod{12}$.
+
+\emph{Corollary~\ref{cor:MS}.} Let $D_F=\gcd(D_1,D_2)$; this uses $F_1=F_2=1$. We compare
+$p$-adic valuations with $N$.
+
+\begin{itemize}
+  \item By (V2), $v_2(D_F)=v_2(g)$.
+  \item By (V3), $v_3(D_F)=v_3(g)+\Iv{3\mid g}$.
+  \item Let $p\ge5$ and $p^e\mid D_1,D_2$. Put $u=F_{k+1}$ and $w=F_{k+2}$. Then
+  $u^3\equiv w^3\equiv1$, and Lemma~\ref{lem:inv} at index $k+1$, with $k$ even, gives
+  $u^2+uw-w^2=1$.
+  \begin{itemize}
+    \item Suppose $p\nmid w-u$. Then $\omega=w/u$ is a primitive cube root of unity mod $p$.
+    The relation becomes $-2\omega^2u^2\equiv1$, whence $4\omega u\equiv1$ and $64\equiv1$,
+    so $p=7$.
+    \item For $p=7$ and even $k$ the pairs $(F_{k+1},F_{k+2})\bmod7$ are $(1,1)$, $(2,3)$,
+    $(5,1)$, $(6,0)$, $(6,6)$, $(5,4)$, $(2,6)$ and $(1,0)$. None of them has
+    $u^3\equiv w^3\equiv1$ with $u\not\equiv w$.
+    \item Hence $p\mid w-u$. Since $w^2+wu+u^2\equiv3u^2$ is prime to $p$, it follows that
+    $p^e\mid w-u=Z_0$, and then $u\equiv1$, that is, $p^e\mid Z_1$.
+  \end{itemize}
+\end{itemize}
+Thus $D_F=g\,3^{\Iv{8\mid k}}=N\,2^{\Iv{6\mid k}}$.\qed
+
+\section{Values}
+
+\begin{center}
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+$k$ & $\mathcal F$ & $\mathcal F^3$ & $\mathcal L$ & $\mathcal L^3$ &
+$k$ & $\mathcal F$ & $\mathcal F^3$ & $\mathcal L$ & $\mathcal L^3$\\
+\midrule
+1&1&1&1&1 & 16&21&63&105&315\\
+2&1&1&1&1 & 17&1&1&1&1\\
+3&2&2&2&2 & 18&76&38&76&38\\
+4&1&1&5&5 & 19&1&1&1&1\\
+5&1&1&1&1 & 20&55&55&275&275\\
+6&4&2&4&2 & 21&2&2&2&2\\
+7&1&1&1&1 & 22&199&199&199&199\\
+8&3&9&15&45 & 23&1&1&1&1\\
+9&2&2&2&2 & 24&144&216&720&1080\\
+10&11&11&11&11 & 25&1&1&1&1\\
+11&1&1&1&1 & 26&521&521&521&521\\
+12&8&4&40&20 & 27&2&2&2&2\\
+13&1&1&1&1 & 28&377&377&1885&1885\\
+14&29&29&29&29 & 29&1&1&1&1\\
+15&2&2&2&2 & 30&1364&682&1364&682\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The columns $\mathcal F$ and $\mathcal L$ are OEIS A210209 and A229339~\cite{OEIS}. As of 1 December 2026
+the cube sequences are not in the OEIS.
+
+We checked numerically that, for $1\le k\le1500$ and both sequences, the gcd of four
+consecutive windows equals the formula of Theorem~\ref{thm:main}. Four windows suffice by the
+order-four recurrence~\cite{He}. For $k\le40$ the result was also compared with the gcd of the
+first 400 windows. Corollary~\ref{cor:MS} and the failure of the printed formulas were checked
+for even $k\le1000$ in exact integer arithmetic. Every lemma
+above for $k\le400$. The scripts are distributed with the Lean file.
+
+\section{Formalisation}\label{sec:lean}
+
+The file \texttt{FibCubesGcd.lean} (about 900 lines; only \texttt{import Mathlib}~\cite{Mathlib}) proves, for
+all $k,d\in\mathbb N$,
+\begin{verbatim}
+theorem fib_cubes_gcd (k d : ℕ) :
+  (∀ n, d ∣ ∑ i ∈ Finset.Ico n (n + k), Nat.fib i ^ 3) ↔
+    d ∣ baseF k * 3 ^ (if 8 ∣ k then 1 else 0) / 2 ^ (if 6 ∣ k then 1 else 0)
+\end{verbatim}
+with \texttt{baseF k = Nat.gcd (fib (k+1) - 1) (fib (k+2) - 1)}, together with the same
+statement \texttt{luc\_cubes\_gcd} for Lucas numbers.
+
+\begin{itemize}
+  \item Lucas numbers are defined locally (Mathlib has none). The lemma \texttt{luc\_succ\_eq}
+  proves $L_{n+1}=F_n+F_{n+2}$.
+  \item The base gcd is \texttt{baseL k = Nat.gcd (luc (k+1) - 1) (luc (k+2) - 3)}.
+  \item Auxiliary theorems show that the division is exact, and that \texttt{baseF} and
+  \texttt{baseL} are the gcds of sums of $k$ consecutive Fibonacci and Lucas numbers.
+\end{itemize}
+
+The proof follows Section~3. A generic prime-power theorem, valid for any integer sequence
+satisfying the Fibonacci recurrence, takes as hypotheses the sequence-specific facts of
+Lemma~\ref{lem:res} and of \S3.1--3.2. It is then instantiated twice.
+
+The file compiles with Lean~4.33.1 and Mathlib (commit \texttt{0df444a3}). It contains no
+\texttt{sorry} and no \texttt{native\_decide}. \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Corollaries~\ref{cor:closed} and~\ref{cor:MS} are not formalised.
+
+\section{Remarks}
+
+\begin{enumerate}
+  \item Fourth powers are treated separately in \texttt{PROOF4.md} and
+    \texttt{FourthPowersGcd.lean}; powers $n\ge5$, the rest of the second half of
+    Question~6.1, are not addressed here.
+  \item The three ingredients of the proof are:
+  \begin{itemize}
+    \item the factorisation $D_n=Z_nQ(G_n,Z_n)$;
+    \item the exact sum identity of Lemma~\ref{lem:sum};
+    \item the alternating invariant $c$.
+  \end{itemize}
+  The first two hold for any sequence with $G_{n+2}=G_{n+1}+G_n$. We have not attempted fourth
+  or higher powers.
+\end{enumerate}
+
+\subsection*{Acknowledgements}
+This work was carried out with substantial assistance from an AI system (Claude, by
+Anthropic). It helped with the literature search, the proof, the numerical checks and the
+Lean formalisation. The main theorem is machine-checked in Lean. The author is responsible for
+the content. We thank Z.~He for the preprint~\cite{He}, whose four-window reduction and
+counterexamples prompted this note.
+
+\begin{thebibliography}{9}
+\bibitem{GM} D.~Guyer and A.~Mbirika, \emph{GCD of sums of $k$ consecutive Fibonacci, Lucas,
+and generalized Fibonacci numbers}, J. Integer Seq. \textbf{24} (2021), Article 21.9.8;
+arXiv:2104.12262.
+\bibitem{MS} A.~Mbirika and J.~Spilker, \emph{GCD of sums of $k$ consecutive squares of
+generalized Fibonacci numbers}, Fibonacci Quart. \textbf{60}(5) (2022), 255--269;
+arXiv:2204.12626.
+\bibitem{MSS} A.~Mbirika, J.~Schrader and J.~Spilker, \emph{Pell and associated Pell braid
+sequences as GCDs of sums of $k$ consecutive Pell, balancing, and related numbers},
+J. Integer Seq. \textbf{26} (2023), Article 23.6.4; arXiv:2301.05758.
+\bibitem{He} Z.~He, \emph{Finite observable modules for recurrence-window divisibility},
+preprint, Zenodo, 30 November 2026, doi:10.5281/zenodo.24669514.
+\bibitem{OI} The Omega Institute, \texttt{trureturing} repository, problem record
+\emph{Gibonacci power-window gcd normalization} (Mbirika--Spilker Question~6.2), 2026,
+\url{https://github.com/the-omega-institute/trureturing}.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, CPP 2020;
+\url{https://github.com/leanprover-community/mathlib4}.
+\bibitem{OEIS} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences},
+A210209, A229339, \url{https://oeis.org}.
+\end{thebibliography}
+
+\end{document}

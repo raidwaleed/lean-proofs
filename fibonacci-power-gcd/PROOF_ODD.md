@@ -3,8 +3,8 @@
 Date: 2 Dec 2026. **Status of this document:**
 - Paper proofs plus exact computer computations. They were written and checked in a single pass
   and have not been independently reviewed.
-- Nothing here is machine-checked in Lean, except p = 3 (`FibCubesGcd.lean`) and p = 5
-  (`FifthPowersGcd.lean`).
+- Nothing here is machine-checked in Lean, except p = 3 (`FibCubesGcd.lean`), p = 5
+  (`FifthPowersGcd.lean`) and p = 7 (`SeventhPowersGcd.lean`, added 2 December 2026).
 
 **Scripts and outputs** (in `checks/odd/`).
 - `odd_classify.py` → `odd_classify.out` (p ≤ 31, cross-check k ≤ 150) and `odd_classify61.out`

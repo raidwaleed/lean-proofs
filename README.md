@@ -14,12 +14,12 @@ are checked by the Lean kernel. Nothing here has been peer reviewed.
 **Status on 30 November 2026.** Every item below is an open pull request. None of them has been
 merged yet. The pull request links show the current state.
 
-## New result: the gcd of sums of consecutive Fibonacci and Lucas cubes, fourth and fifth powers
+## New result: the gcd of sums of consecutive Fibonacci and Lucas powers (cubes to seventh powers)
 
 Folder: [fibonacci-power-gcd](fibonacci-power-gcd). First published here on 2 December 2026.
 
 For `k ≥ 1`, take all sums of `k` consecutive cubes `F_n³ + ⋯ + F_{n+k-1}³` of Fibonacci numbers
-and ask for their greatest common divisor; likewise for Lucas numbers and for fourth and fifth powers.
+and ask for their greatest common divisor; likewise for Lucas numbers and for fourth, fifth, sixth and seventh powers.
 Mbirika and Spilker asked for these values in Question 6.1 of *GCD of sums of k consecutive
 squares of generalized Fibonacci numbers* (Fibonacci Quart. 60 (2022)).
 
@@ -31,27 +31,36 @@ squares of generalized Fibonacci numbers* (Fibonacci Quart. 60 (2022)).
 | 4 | Fibonacci | `gcd(6k, F_k) / gcd(5, k)` |
 | 5 | Fibonacci | `𝓕(k) · 5^[20 ∣ k] / (2^[6 ∣ k] · 11^[10 ∣ k])` |
 | 5 | Lucas | `𝓛(k) · 5^[4 ∣ k] / (2^[6 ∣ k] · 11^[10 ∣ k])` |
+| 6 | Fibonacci | `F_k / 2^[6 ∣ k]` for even `k`; `gcd(2, F_k)` for odd `k` |
+| 6 | Lucas | `5·F_k / 2^[6 ∣ k]` for even `k`; `gcd(2, F_k)` for odd `k` |
+| 7 | Fibonacci | `𝓕(k) · 7^[16 ∣ k] / (2^[6 ∣ k] · 11^[10 ∣ k] · 29^[14 ∣ k])` |
+| 7 | Lucas | `𝓛(k) · 7^[16 ∣ k] / (2^[6 ∣ k] · 11^[10 ∣ k] · 29^[14 ∣ k])` |
 
 Here `𝓕(k) = gcd(F_{k+1} − 1, F_{k+2} − 1)` and `𝓛(k) = gcd(L_{k+1} − 1, L_{k+2} − 3)` are the
 values for first powers found by Guyer and Mbirika (2021), and `[P]` is 1 if `P` holds and 0
 otherwise.
 
-- **Machine-checked.** All six formulas are proved for every `k` in Lean 4 with Mathlib:
+- **Machine-checked.** All ten formulas are proved for every `k` in Lean 4 with Mathlib:
   [FibCubesGcd.lean](fibonacci-power-gcd/FibCubesGcd.lean) (`fib_cubes_gcd`, `luc_cubes_gcd`) and
   [FourthPowersGcd.lean](fibonacci-power-gcd/FourthPowersGcd.lean) (`fib_fourth_gcd`,
   `luc_fourth_gcd`) and [FifthPowersGcd.lean](fibonacci-power-gcd/FifthPowersGcd.lean)
-  (`fib_fifth_gcd`, `luc_fifth_gcd`; added 2 December 2026). Each file imports only Mathlib, has no `sorry`, and `#print axioms` lists
+  (`fib_fifth_gcd`, `luc_fifth_gcd`; added 2 December 2026), and
+  [SixthPowersGcd.lean](fibonacci-power-gcd/SixthPowersGcd.lean) (`fib_sixth_gcd`, `luc_sixth_gcd`, with a
+  Lean proof of the squares closed form it builds on) and
+  [SeventhPowersGcd.lean](fibonacci-power-gcd/SeventhPowersGcd.lean) (`fib_seventh_gcd`,
+  `luc_seventh_gcd`), both added 2 December 2026. Each file imports only Mathlib, has no `sorry`, and `#print axioms` lists
   only `propext`, `Classical.choice` and `Quot.sound` (Lean 4.33.1).
 - **Paper.** [paper.md](fibonacci-power-gcd/paper.md) / [paper.tex](fibonacci-power-gcd/paper.tex)
   cover the cubes; [PROOF.md](fibonacci-power-gcd/PROOF.md) and
   [PROOF4.md](fibonacci-power-gcd/PROOF4.md) and [PROOF5.md](fibonacci-power-gcd/PROOF5.md) give
-  the full paper proofs for cubes, fourth and fifth powers. The paper's Corollaries 2 and 3 are proved on paper only.
+  the full paper proofs for cubes, fourth and fifth powers; [PROOF6.md](fibonacci-power-gcd/PROOF6.md)
+  and [PROOF7.md](fibonacci-power-gcd/PROOF7.md) cover sixth and seventh powers. The paper's Corollaries 2 and 3 are proved on paper only.
 - **Novelty.** To our knowledge these formulas have not appeared before; see
   [LITERATURE.md](fibonacci-power-gcd/LITERATURE.md) for what was searched and what could not be
   (MathSciNet). For Fibonacci cubes and even `k`, the formula is the conjecture printed by Mbirika
   and Spilker with its two cases interchanged; for Lucas cubes the printed conjecture is replaced.
   Z. He's preprint of 30 November 2026 (doi:10.5281/zenodo.24669514) showed that the printed
-  formulas fail and is credited in the paper. For powers `n ≥ 6` see the next item.
+  formulas fail and is credited in the paper. For higher powers see the next item.
 - **Odd powers in general (added 2 December 2026).** For every odd `p ≥ 3` and `X = F` or `L` we
   conjecture
 
@@ -64,7 +73,7 @@ otherwise.
   - `Gain` is the product, over the primes `q ∣ p` with `α(q) ≢ 2 (mod 4)` and `π_X(q) ∣ k`, of
     `q^(v_q(p))`.
 
-  For `p = 3` and `p = 5` this is the machine-checked theorem above. Status of the rest, kept
+  For `p = 3`, `p = 5` and `p = 7` this is the machine-checked theorem above. Status of the rest, kept
   separate on purpose:
   - **Proved on paper with exact computation, not machine-checked and not reviewed:** every odd
     `p ≤ 53`, all `k`, both sequences; see [PROOF_ODD.md](fibonacci-power-gcd/PROOF_ODD.md)
@@ -73,7 +82,8 @@ otherwise.
   - **Numerical evidence:** 47,082,092 prime-by-prime valuation tests for odd `p ≤ 101` with no
     mismatch ([checks/odd/oddcheck_101.out](fibonacci-power-gcd/checks/odd/oddcheck_101.out)),
     besides brute-force comparison for small `k`.
-  Even powers `n ≥ 6` are open.
+  Even powers: the sixth-power formula above is machine-checked (it equals the squares value
+  divided by `2^[6 ∣ k]`); even powers `n ≥ 8` are open.
 - **Not peer reviewed.** The work was done with substantial AI assistance (Claude, by Anthropic).
   If you know of earlier work, or find an error, please open an issue.
 - **Checks.** [checks/](fibonacci-power-gcd/checks) holds the Python scripts that test the formulas

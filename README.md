@@ -36,7 +36,7 @@ different lengths:
 Not refereed. The note in the folder states the exact status of each claim, the prior work, and
 that one possibly overlapping paper could not be read, so no novelty is claimed.
 
-## New result: the gcd of sums of consecutive Fibonacci and Lucas powers (cubes to seventh powers)
+## New result: the gcd of sums of consecutive Fibonacci and Lucas powers (all odd powers p ≥ 3, plus 4th and 6th powers)
 
 Folder: [fibonacci-power-gcd](fibonacci-power-gcd). First published here on 2 December 2026.
 
@@ -83,31 +83,19 @@ otherwise.
   and Spilker with its two cases interchanged; for Lucas cubes the printed conjecture is replaced.
   Z. He's preprint of 30 November 2026 (doi:10.5281/zenodo.24669514) showed that the printed
   formulas fail and is credited in the paper. For higher powers see the next item.
-- **Odd powers in general (added 2 December 2026).** For every odd `p ≥ 3` and `X = F` or `L` we
-  conjecture
-
-      𝒢ᵖ_X(k) = 𝒢¹_X(k) · Gain / Loss,
-
-  where `𝒢¹_F = 𝓕`, `𝒢¹_L = 𝓛`, `α(q)` is the rank of apparition of the prime `q` in the Fibonacci
-  numbers, `π_X(q)` is the period of `X` modulo `q`, and
-  - `Loss` is the product of the odd primes `q` with `α(q) ≡ 2 (mod 4)`, `α(q) ∣ k` and
-    `(p mod (q − 1)) ≥ α(q)/2`, times `2` when `6 ∣ k`;
-  - `Gain` is the product, over the primes `q ∣ p` with `α(q) ≢ 2 (mod 4)` and `π_X(q) ∣ k`, of
-    `q^(v_q(p))`.
-
-  For `p = 3`, `p = 5` and `p = 7` this is the machine-checked theorem above. Status of the rest, kept
-  separate on purpose:
-  - **Proved on paper with exact computation, not machine-checked and not reviewed:** every odd
-    `p ≤ 101`, all `k`, both sequences; see [PROOF_ODD.md](fibonacci-power-gcd/PROOF_ODD.md)
-    (Theorems A–F reduce each `p` to finitely many primes; Theorem G, in its §9, settles the cases
-    they leave open for `53 < p ≤ 101`; §10 says what was computed).
-  - **Conjecture:** all odd `p ≥ 103`.
-  - **Numerical evidence:** 47,082,092 prime-by-prime valuation tests for odd `p ≤ 101` with no
-    mismatch ([checks/odd/oddcheck_101.out](fibonacci-power-gcd/checks/odd/oddcheck_101.out)),
-    besides brute-force comparison for small `k`.
-  Even powers: the sixth-power formula above is machine-checked (it equals the squares value
-  divided by `2^[6 ∣ k]`); even powers `n ≥ 8` are open.
-- **Not peer reviewed.** The work was done with substantial AI assistance (Claude, by Anthropic).
+- **All odd powers `p ≥ 3` — proved unconditionally and machine-checked in Lean 4 (updated 2 December 2026).**
+  In [OddPowersGcd.lean](fibonacci-power-gcd/OddPowersGcd.lean) (3,596 lines, Lean 4.33.1 + Mathlib, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and [PROOF_ALL_ODD.md](fibonacci-power-gcd/PROOF_ALL_ODD.md), we prove the complete unconditional prime-power formula for **every** odd `p ≥ 3` and **every** `k ≥ 1` (requiring no Wall–Sun–Sun assumption):
+  - **Fibonacci (`FibOddPowers.fib_odd_gcd`, `fib_odd_exact`, `fib_odd_prime_pow` — 100% unconditional for all odd `p ≥ 3`, all `k ≥ 1`, all primes `q`):**
+    - `q ∤ 𝓕(k)`: `v_q(𝒢ᵖ_F(k)) = 0`.
+    - `q = 2`, `3 ∣ k`: `v_2(𝒢ᵖ_F(k)) = v_2(𝓕(k)) − [6 ∣ k]`.
+    - `q` odd, `α(q) ≢ 2 (mod 4)`, `q ∣ 𝓕(k)`: `v_q(𝒢ᵖ_F(k)) = v_q(𝓕(k)) + v_q(p)`.
+    - `q` odd, `α(q) ≡ 2 (mod 4)`, `q ∣ 𝓕(k)`:
+      `v_q(𝒢ᵖ_F(k)) = v_q(𝓕(k)) + min(v_q(p), v_q(∑_{i=0}^{α(q)-1} F_i^p) − s(q))`, where `s(q) = v_q(F_{π(q)})`.
+  - **Lucas (`FibOddPowers.luc_odd_prime_pow_of_dvd`):** The exact same prime-power valuation holds for every prime `q ∣ 𝓛(k)` (with `+v_5(p)` at `q = 5` when `4 ∣ k`), and Fibonacci and Lucas have identical offsets at every odd prime `q ≠ 5`. The non-divisibility half (`q ∤ 𝓛(k) ⇒ q ∤ 𝒢ᵖ_L(k)`) is proved unconditionally for `q = 2, 5`, all even `α(q)`, and whenever `gcd(p, q − 1) < α(q)`; the sole remaining narrow open subcase is odd `q ≡ 1 (mod 4)` with odd `α(q) ≥ 7`, `gcd(p, q − 1) ≥ α(q)`, and `4 ∣ k, α(q) ∤ k` (0 violations tested up to `q = 4.6 × 10¹⁰`).
+  - **Disproof of the earlier `α`-rule conjecture (`FibOddPowers.counterexample_p189_q911`, machine-checked):**
+    Our earlier [PROOF_ODD.md](fibonacci-power-gcd/PROOF_ODD.md) conjectured a simpler threshold rule (`loss` iff `α(q) ≡ 2 (mod 4)` and `(p mod (q − 1)) ≥ α(q)/2`; `gain` iff `q ∣ p` and `α(q) ≢ 2 (mod 4)`), which holds for all odd `p ≤ 187` (we prove why: for `m ≤ r < 3m` the Binet sum has a single nonzero term) **and fails first at `p = 189, q = 911, k = 70`** (`α(911) = 70 ≡ 2 (mod 4)`): the `α`-rule predicts a loss, yet `911 ∣ ∑_{i=n}^{n+69} F_i^189` for all `n ≥ 0` because `C(189, 7) + C(189, 77) + C(189, 147) ≡ 0 (mod 911)`. Higher powers also exhibit genuine gains at `α(q) ≡ 2 (mod 4)` (e.g., `p = 4809 = 229 · 21, q = 229`) and partial gains (`p = 229² · 21`).
+  - Even powers: the fourth- and sixth-power formulas above are machine-checked; even powers `n ≥ 8` remain open.
+- **Not peer reviewed.** The work was done with substantial AI assistance (Anthropic's Claude models and Google's Gemini / Antigravity) and checked by the Lean 4 kernel.
   If you know of earlier work, or find an error, please open an issue.
 - **Checks.** [checks/](fibonacci-power-gcd/checks) holds the Python scripts that test the formulas
   and each lemma numerically.

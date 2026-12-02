@@ -349,7 +349,7 @@ falls back on Theorem G.
 - f = v_q(g).
 
 **Theorem G.** Assume (U1) at q. Then:
-- if f = 0, q divides no window;
+- if f = 0, q does not divide every window (assuming also det_Y ≠ 0, so that μ is finite);
 - if f > μ, v_q(𝒢ᵖ(k)) = min(f + a, f + μ − v);
 - if 1 ≤ f ≤ μ, then v_q(𝒢ᵖ(k)) = min(f + a, v_q(c_p W(0)) − v), and v_q(c_p W(0)) is
   determined (up to the cap below) by (G_k, G_{k+1}) mod q^N with N = μ + v + a + 3, hence by
@@ -472,3 +472,11 @@ The *offset* min(a, μ − v), however, always equals the α-rule's prediction: 
 (p mod 10) ≥ 5, including when 11 | p (loss at 55, 77, 99; none at 11, 33). So the cancellation between v
 and μ is regular even though v and μ separately are not. A general proof would have to explain
 that cancellation, probably through the Binet form of §8 rather than through c_p.
+
+## 11. Corrections after a separate AI review (2 Dec 2026)
+
+The review found no false theorem. Corrections to the text above:
+- **(U1)** has a short proof for Fibonacci at every prime, and for Lucas at every prime dividing some Lucas number. For Fibonacci: q | F_k and a^p ≡ 1 with a⁴ ≡ 1 give a ≡ 1. Only Lucas at primes dividing no Lucas number still needs the arguments of §2.
+- **Theorem E:** use both v_q C(p,j) ≥ a − v_q(j) and v_q C(p,j) ≥ a − v_q(p−j).
+- **Brute force for p ≤ 61 (§0)** left out q = 11 at p = 55, 57, 59, 61. The 456 tests left out q = 11 at p = 57, 59, 61.
+- **π_F = π_L = α for loss primes** was checked only to p = 61; it follows from Cassini in general.

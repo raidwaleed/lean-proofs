@@ -76,9 +76,10 @@ otherwise.
   For `p = 3`, `p = 5` and `p = 7` this is the machine-checked theorem above. Status of the rest, kept
   separate on purpose:
   - **Proved on paper with exact computation, not machine-checked and not reviewed:** every odd
-    `p ≤ 53`, all `k`, both sequences; see [PROOF_ODD.md](fibonacci-power-gcd/PROOF_ODD.md)
-    (Theorems A–F reduce each `p` to finitely many primes; the per-`p` table is in its §6).
-  - **Conjecture:** all odd `p ≥ 55`. The cases `p = 55, 57, 59, 61` are open only at the prime 11.
+    `p ≤ 101`, all `k`, both sequences; see [PROOF_ODD.md](fibonacci-power-gcd/PROOF_ODD.md)
+    (Theorems A–F reduce each `p` to finitely many primes; Theorem G, in its §9, settles the cases
+    they leave open for `53 < p ≤ 101`; §10 says what was computed).
+  - **Conjecture:** all odd `p ≥ 103`.
   - **Numerical evidence:** 47,082,092 prime-by-prime valuation tests for odd `p ≤ 101` with no
     mismatch ([checks/odd/oddcheck_101.out](fibonacci-power-gcd/checks/odd/oddcheck_101.out)),
     besides brute-force comparison for small `k`.

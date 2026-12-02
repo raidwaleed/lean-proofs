@@ -15,6 +15,27 @@ are checked by the Lean kernel. Nothing here has been peer reviewed.
 `#1034`, `#1110`, `#1478`, `#1489`, `#1557`, and Left to Solve `#111422`); the remaining pull
 requests are open. The pull request links show the current state.
 
+## Side results on Erdős Problem 677: least common multiples of blocks of unequal length
+
+Folder: [erdos-677-unequal-lengths](erdos-677-unequal-lengths). First published here on 2 December 2026.
+
+Write `M(n,k) = lcm(n+1, …, n+k)`. Erdős asked (Problem 677) whether two disjoint blocks of the
+same length can have the same least common multiple, and also how often `M(n,k) = M(m,l)` can
+happen for blocks of different lengths. **The equal-length conjecture is not touched here.** For
+different lengths:
+
+- **Classification for a later pair.** With `m ≥ n+k`, `M(n,3) = M(m,2)` only for
+  `(n,m) = (4,13), (153,1363)`, and `M(n,4) = M(m,2)` only for `(3,19), (8,43)`. The proof reduces to
+  the integral points of four elliptic curves, found with PARI and Sage (certified computation; one
+  of the four cases is a 1963 theorem of Mordell).
+- **No coincidence when the later block is longer.** For `2 ≤ k < l ≤ 12` by an elementary size
+  bound and an exhaustive exact check; for `1 ≤ k < l ≤ 6` machine-checked in Lean
+  (`Erdos677Unequal.lean`, standard axioms only), together with the known coincidences.
+- Search data, the `n < k` regime, and what is not proved.
+
+Not refereed. The note in the folder states the exact status of each claim, the prior work, and
+that one possibly overlapping paper could not be read, so no novelty is claimed.
+
 ## New result: the gcd of sums of consecutive Fibonacci and Lucas powers (cubes to seventh powers)
 
 Folder: [fibonacci-power-gcd](fibonacci-power-gcd). First published here on 2 December 2026.

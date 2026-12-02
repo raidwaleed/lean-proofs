@@ -11,8 +11,9 @@ to two public problem sites:
 The files were written with AI assistance (Anthropic's Claude models, working in Claude Code) and
 are checked by the Lean kernel. Nothing here has been peer reviewed.
 
-**Status on 30 November 2026.** Every item below is an open pull request. None of them has been
-merged yet. The pull request links show the current state.
+**Status on 2 December 2026.** Six pull requests listed below have been merged (Unsolved Science
+`#1034`, `#1110`, `#1478`, `#1489`, `#1557`, and Left to Solve `#111422`); the remaining pull
+requests are open. The pull request links show the current state.
 
 ## New result: the gcd of sums of consecutive Fibonacci and Lucas powers (cubes to seventh powers)
 

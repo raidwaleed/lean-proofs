@@ -1,10 +1,17 @@
 # Odd powers: what is proved, and what is still a conjecture
 
 Date: 2 Dec 2026. **Status of this document:**
-- Paper proofs plus exact computer computations. They were written and checked in a single pass
-  and have not been independently reviewed.
-- Nothing here is machine-checked in Lean, except p = 3 (`FibCubesGcd.lean`), p = 5
-  (`FifthPowersGcd.lean`) and p = 7 (`SeventhPowersGcd.lean`, added 2 December 2026).
+- Paper proofs plus exact computer computations. They were written and checked within one working
+  session and have not been independently reviewed.
+- Three levels, kept separate throughout:
+  - **machine-checked in Lean:** p = 3 (`FibCubesGcd.lean`), p = 5 (`FifthPowersGcd.lean`),
+    p = 7 (`SeventhPowersGcd.lean`, added 2 Dec 2026);
+  - **proved on paper with exact computation, not reviewed:** every odd p ≤ 101 (p ≤ 53 by
+    Theorems A–F; p ≤ 101 by Theorem G as well, see §9 and §10);
+  - **conjecture:** odd p ≥ 103.
+
+**How to read this file.** §0–§8 were written before Theorem G and describe the state at p ≤ 53.
+Where they call p = 55–61 open, §9 and §10 supersede them.
 
 **Scripts and outputs** (in `checks/odd/`).
 - `odd_classify.py` → `odd_classify.out` (p ≤ 31, cross-check k ≤ 150) and `odd_classify61.out`
@@ -12,8 +19,11 @@ Date: 2 Dec 2026. **Status of this document:**
 - `odd_e2_check.py` → `odd_e2_check.out` and `odd_e2_check61.out`: higher prime powers and the
   period facts.
 - `odd_table.py` builds the table in §6.
+- `bigcheck_gen.py`, `oddcheck.c`: the rule checked for k ≤ 5000, odd p ≤ 101, with 0
+  mismatches in 47,082,092 comparisons (`oddcheck_101.out`).
+- `uniform_test.py` → `uniform_test.out`: the uniform-route test of §8.
 
-## 0. Summary
+## 0. Summary (state before §9 and §10)
 
 - **Proved for all odd p** (Theorems A–F, §3): each odd p reduces to the finitely many primes
   dividing 10·p·Λ_p·Δ_p. Every other prime contributes no change (Theorem A). For each exceptional
@@ -26,7 +36,7 @@ Date: 2 Dec 2026. **Status of this document:**
   𝓖ᵖ(k) = g · ∏_{gain q, q ∣ g} q^{v_q(p)} / ( 2^{[6∣k]} · ∏_{odd loss q, q ∣ g} q ),
 
   with g = F(k) or L(k) and the loss and gain primes listed per p in §6. This is the **g-form**.
-- **The k-form, i.e. the conjectured rule stated in the README, also holds for p ≤ 53.** The rule: loss when
+- **The k-form, i.e. the conjectured rule, also holds for p ≤ 53.** The rule: loss when
   α(q) ≡ 2 mod 4, α(q) | k and (p mod (q−1)) ≥ α(q)/2, plus 2 when 6 | k; gain when q | p,
   α(q) ≢ 2 mod 4 and π(q) | k.
   - Prime by prime, the proved classes agree with the rule.
@@ -265,3 +275,200 @@ agree with it.
   - Zixuan He's Zenodo preprint (10.5281/zenodo.24669514, v1.0 only) treats cubes.
   - Mbirika–Spilker pose the question (Question 6.1) and settle squares.
   - To our knowledge Theorems A–F and the p ≤ 53 result are new. This is not a guarantee.
+
+## 8. A uniform route through the Binet form (tested 2 Dec 2026; does not close)
+
+This section records an attempt to replace c_p, Ψ_p and det_Y by a formula valid for all p. The
+idea came from another AI session. Theorems A–F above are unchanged. Script:
+`uniform_test.py`, output `uniform_test.out`.
+
+**Set-up.**
+- Let q be odd, q ≠ 5, with q | g (f = v_q(g) ≥ 1); then k is even (T4). Put s = α^k and t = β^k,
+  so st = 1.
+- Work at a prime 𝔮 of R = ℤ[α] above q. Every loss candidate up to p = 61 is split, so R_𝔮 = ℤ_q
+  with α the Hensel root of x² − x − 1.
+- With A_j = C(p,j) u^{p−j} v^j, d_j = p − 2j and λ_j = α^{p−j} β^j,
+
+  W(0) = Σ_j A_j (s^{d_j} − 1)/(λ_j − 1),  s^{d} − 1 = d(s − 1) + O((s − 1)²),  v_𝔮(s − 1) = f.
+
+  (The last equality holds because Z_0, Z_1 = (s − 1)·(unit combination); see Theorem E.)
+
+**First-order criterion.**
+- Let J = {j : λ_j ≡ 1 (mod 𝔮)}. For j ∈ J, λ_j − 1 = q ε_j with ε_j a 𝔮-unit, provided
+  v_𝔮(λ_j − 1) = 1.
+- Terms with j ∉ J have valuation ≥ f. Second-order terms have valuation ≥ 2f − 1 ≥ f. So
+  W(0) ≡ (s − 1)/q · T (mod 𝔮^f), with T := Σ_{j ∈ J} A_j d_j / ε_j.
+- Hence, **if every j ∈ J has v_𝔮(λ_j − 1) = 1: there is a loss at q (v_q(𝓖) = f − 1) iff T ≢ 0
+  (mod 𝔮)**. Otherwise v_q(𝓖) = f. This is proved by the argument just given, and is the analogue
+  of Theorem C without c_p.
+- J is a residue class modulo m = ord_𝔮(β/α). The bad
+  denominators occur exactly at the loss candidates q | L_d, d = |p − 2j| odd.
+
+**Test** (all p ≤ 61, all odd q ≠ 5 dividing some L_d with d odd ≤ p, both primes 𝔮 above q, both
+sequences; 2212 cases with J ≠ ∅):
+- T ≢ 0 agrees with the α-rule in **2204 of 2212** cases.
+- The 8 disagreements are p = 55 and p = 61 at q = 11. There some j ∈ J has
+  v_𝔮(λ_j − 1) ≥ 2, so the hypothesis fails: d_j is a multiple of 55, and v_11(L_55) = 2 by lifting
+  the exponent.
+- In those cases the dropped terms enter at order f − 2 and the first-order criterion does not apply.
+  (p = 57, 59 also have such indices; T happens to agree there, but that is not a proof.)
+- This is the same obstruction as the v_11(c_p) = 2 in §4, now located exactly. It is not a
+  Wall–Sun–Sun phenomenon: it comes from 11 | d, not from q² | L_{α(q)/2}.
+
+**The closed-form step fails as proposed.**
+- The suggestion was to evaluate the numerator sum N := Σ_{j ∈ J} A_j d_j with a roots-of-unity
+  filter. N ≢ 0 disagrees with the α-rule in **48 of 2212** cases (e.g. p = 21, 31, 41, 51 at
+  q = 11, and p = 23 at q = 29). So the unit parts ε_j cannot be dropped.
+- They also do not factor out. Writing j = j₀ + m t, ε_j ≡ ε_{j₀} + t·δ (mod 𝔮), where
+  ρ^m = 1 + qδ and ρ = β/α. So T = Σ_t A_{j₀+mt} d_{j₀+mt} / (ε_{j₀} + tδ), a binomial sum with
+  denominators linear in t, which a roots-of-unity filter does not evaluate.
+- A uniform proof would need a closed form for this sum, or a different argument for it. That is
+  not done, and the α-rule for general p remains a conjecture.
+
+**What this section adds, rigorously.**
+1. The first-order criterion above, for every odd p and every odd q ≠ 5 with all
+   v_𝔮(λ_j − 1) ≤ 1. It is a cleaner equivalent of Theorem C; it is still a finite computation per
+   (p, q), not a closed form.
+2. An exact description of where p ≥ 55 is harder: indices with 11 | d_j. A second-order version of
+   the criterion is the natural next step for p = 55–61.
+
+Odd k (st = −1), q = 2, q = 5 and the gain primes are not treated by this route; Theorems D, E, E′
+and F stand.
+
+## 9. Theorem G: one criterion for every odd prime q ≠ 5 (added 2 Dec 2026)
+
+Status: paper proof plus a finite computation per (p, q). Not machine-checked, not independently
+reviewed. It contains Theorems B, C, E′ (for q ≠ 5) and F as special cases, and it settles the
+cases left open in §4 at q = 11. Scripts (in `checks/odd/`): `odd_theoremG.py`, and `odd_classify.py`, which now
+falls back on Theorem G.
+
+**Data.** For odd p, an odd prime q ≠ 5 and a sequence with initial pair Y:
+- a = v_q(p) and v = v_q(c_p);
+- μ = v_q(det_Y), where det_Y = g_x c_y − g_y c_x, (g_x, g_y) = ∇Ψ_p(Y) and
+  (c_x, c_y) = ∇c(Y) = (−y_1 − 2y_0, 2y_1 − y_0);
+- f = v_q(g).
+
+**Theorem G.** Assume (U1) at q. Then:
+- if f = 0, q divides no window;
+- if f > μ, v_q(𝒢ᵖ(k)) = min(f + a, f + μ − v);
+- if 1 ≤ f ≤ μ, then v_q(𝒢ᵖ(k)) = min(f + a, v_q(c_p W(0)) − v), and v_q(c_p W(0)) is
+  determined (up to the cap below) by (G_k, G_{k+1}) mod q^N with N = μ + v + a + 3, hence by
+  k mod π(q^N). So this range is a finite check.
+
+**Proof.**
+1. *The differences D_n (any f ≥ 1).*
+   - By (U1) and lifting the exponent (q odd), v_q(D_n) ≥ v_q(Z_n) + a for every n.
+   - Equality holds at the two consecutive indices with q ∤ G_n, and there min v_q(Z_n) = f.
+   - So "q^e divides every D_n" ⟺ e ≤ f + a.
+   - Hence v_q(𝒢) = min(f + a, v_q(W(0))) = min(f + a, v_q(c_pW(0)) − v).
+2. *The first window.*
+   - Write Z = q^f ζ with ζ = (ζ_0, ζ_1) primitive. The Taylor expansion (T3) gives
+     c_pW(0) = q^f u′(ζ) + q^{2f} H_2(ζ) + …, where u′(ζ) = g_xζ_0 + g_yζ_1.
+   - Since q | g and q ≠ 2, 5, k is even (T4). The linearised invariant in T4 gives
+     w′(ζ) := c_xζ_0 + c_yζ_1 = −q^f c(ζ).
+3. *The key step.*
+   - ∇c(Y) ≢ 0 (mod q) for q ≠ 5, so there is λ with ∇Ψ(Y) = λ∇c(Y) + q^μ r.
+   - Then det(r, ∇c) = det_Y / q^μ is a q-unit.
+   - Because w′(ζ) ≡ 0 (mod q) and ζ is primitive, r·ζ is a unit. (Over 𝔽_q, a vector orthogonal to
+     ∇c and to r would be 0.)
+   - Hence u′(ζ) = λw′(ζ) + q^μ (r·ζ) = −λ q^f c(ζ) + q^μ·unit, so v_q(u′(ζ)) = μ when f > μ.
+   - The remaining terms have valuation ≥ 2f > f + μ. So v_q(c_pW(0)) = f + μ, and part 1 gives
+     the formula.
+4. *The cap in the finite range.* If v_q(c_pW(0)) ≥ N, then v_q(c_pW(0)) − v ≥ μ + a + 3 > f + a,
+   so the minimum is f + a. That is why reading c_pW(0) = Ψ_p(G_k, G_{k+1}) − Ψ_p(Y) mod q^N
+   suffices. ∎
+
+**Special cases.**
+- v = a = 0: no change. This is Theorem B.
+- v = 1, a = 0: one factor q is lost iff μ = 0. This is Theorem C.
+- v = 0, a = 1: one factor q is gained iff μ ≥ 1. This is Theorem F.
+
+**The q = 11 cases open in §4** (`odd_theoremG.py`; both sequences give the same numbers):
+
+| p | a | v = v_11(c_p) | μ | f > μ gives | finite check (1 ≤ f ≤ μ) |
+|---|---|---|---|---|---|
+| 55 | 1 | 2 | 1 | min(f+1, f−1) = f − 1: loss | 1,610,510 residues mod π(11⁷): all agree |
+| 57 | 0 | 2 | 1 | f − 1: loss | 146,410 residues mod π(11⁶): all agree |
+| 59 | 0 | 2 | 1 | f − 1: loss | 146,410 residues mod π(11⁶): all agree |
+| 61 | 0 | 2 | 2 | min(f, f) = f: no change | 1,756,920 residues mod π(11⁷): all agree |
+
+Each row agrees with the conjectured α-rule (loss at 11 for p = 55, 57, 59; none for 61).
+
+- **Files:** `odd_theoremG_run1.out` (p = 55, 57, 59) and `odd_theoremG_recheck.out` (p = 21, 61).
+- **A bug in the first run:** it counted residues whose valuation exceeded the working precision as
+  failures (at p = 21 and 61). After the fix, step 4 decides those residues, and the re-run shows
+  agreement everywhere.
+
+## 10. State after Theorem G, odd p ≤ 101 (2 Dec 2026)
+
+**Files.**
+- `odd_triples.py` → `odd_triples.out`: the cheap table, for every odd p ≤ 101 and every candidate
+  prime. No residue enumeration.
+- `gcheck/gcheck.c` with `gcheck/gen.py`:
+  - `finite.out`: the finite checks;
+  - `brute.out`: the break-test.
+
+**What was computed.**
+1. **The cheap table** (all odd p ≤ 101; q = 2, 5, every prime factor of p, of L_d for odd
+   d ≤ p, of F_d for d ≤ p, and every prime ≤ p).
+   - (U1) is established at every prime: by injectivity of x ↦ x^p, by the coefficient argument,
+     or by the finite level-one check.
+   - Theorem D holds at 2 for every p, and Theorem B or E′ holds at 5.
+   - For every odd q ≠ 5, the Theorem G offset min(a, μ − v) equals the conjectured offset, for
+     both sequences: **no mismatch**.
+   - Every prime is settled for all f by Theorems B, C, E, F or by the closed formula (μ = 0),
+     except 14 rows, all at q = 11: p = 55, 57, 59, 61, 63, 65, 77, 79, 81, 83, 85, 87, 99, 101.
+     These have v₁₁(c_p) = 2 and μ ∈ {1, 2}.
+2. **Finite checks for those 14 rows** (`finite.out`).
+   - Only k with 11 | g matter, i.e. k = π_X(11)·t = 10t.
+   - Since π(11^N) divides 10·11^(N−1), t ranging over 1..11^(N−1) covers every residue of k
+     mod π(11^N), with N = μ + v + a + 3 as in §9.
+   - At most 11⁶ = 1,771,561 evaluations per row, within the 10⁷ budget.
+   - **All 28 (row, sequence) checks: 0 mismatches.** p = 55–61 reproduce the earlier Python
+     counts exactly.
+   - (The precision bound N is the one proved in §9, step 4. The suggested further reduction to
+     the unit part of t was not needed and was not attempted.)
+3. **Break-test against brute force** (`brute.out`).
+   - Setting: q ∈ {3, 7, 11, 13, 29}, every odd p ≤ 61, both sequences, and k up to
+     3q²π_X(q) (at least 2000, at most 59,000).
+   - Compared: v_q of the actual window gcd (windows n < 200, arithmetic mod q^E < 2^62) against
+     Theorem G's prediction, in both regimes.
+   - Coverage: 300 cases, 3,450,000 k-values, of which 227,400 have q | g and 27,100 lie in the
+     finite range 1 ≤ f ≤ μ.
+   - **Result: 0 mismatches.**
+   - Negative controls: adding 1 to the prediction is caught in all 200,300 cases with f > μ and in
+     all 27,100 cases with f ≤ μ. (An earlier note said 1,786; that was a count of output lines.)
+   - No (U1) failure occurred: every k with f = 0 has v_q = 0.
+
+**What is now true, in three levels.**
+- **Machine-checked in Lean:** p = 3, 5, 7 among the odd exponents (also p = 2, 4, 6).
+- **Paper proof plus finite computation** (not machine-checked, not independently reviewed):
+  - every odd p ≤ 53, by Theorems A–F (§3, §6);
+  - every odd p ≤ 101, by Theorems A–G: the closed formula of Theorem G where μ = 0 or the older
+    theorems apply, and the completed finite checks for the 14 rows at q = 11.
+  - So **the conjectured α-rule is proved, at this level, for every odd p ≤ 101, both sequences,
+    all k.**
+  - Caveat: the finite parts (the level-one checks and the Theorem G checks) are computer
+    calculations whose correctness rests on the scripts.
+- **Conjecture:** odd p ≥ 103.
+
+**What a proof for all odd p would still need.**
+1. (U1) at every exceptional prime q, uniformly in p. It is easy when gcd(p/q^a, q − 1) = 1 or
+   q ∤ 10Δ_p, but otherwise needs an argument.
+2. Formulas for v = v_q(c_p) and μ = v_q(det_Y) as functions of p. Theorem G then gives the loss
+   or gain as min(a, μ − v) for f > μ. The α-rule says this should be −1 exactly when
+   α(q) ≡ 2 mod 4, α(q) | k and (p mod (q−1)) ≥ α(q)/2.
+3. A uniform treatment of the finite range f ≤ μ (or a proof that μ stays bounded).
+4. Primes 2 and 5 for general p (Theorem D needs v₂(c_p) = 1 and odd gradients; 5 | p needs
+   the Taylor test).
+
+**Does the table suggest the formulas?** Only partly. At q = 11:
+- v₁₁(c_p) is 0 for p = 3, 11, 13, 23, 33, and 1 for the other p ≤ 53;
+- from p = 55 on, it is 2 exactly when p mod 22 ∈ [11, 21] (p = 55–65, 77–87, 99–101), plausibly
+  because 11² | L_55;
+- μ takes the values 0, 1, 2 without a pattern we could state.
+
+The *offset* min(a, μ − v), however, always equals the α-rule's prediction: −1 iff
+(p mod 10) ≥ 5, including when 11 | p (loss at 55, 77, 99; none at 11, 33). So the cancellation between v
+and μ is regular even though v and μ separately are not. A general proof would have to explain
+that cancellation, probably through the Binet form of §8 rather than through c_p.

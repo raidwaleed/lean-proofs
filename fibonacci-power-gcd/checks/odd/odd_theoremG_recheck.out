@@ -1,0 +1,4 @@
+p=21 q=11 F: a=0 v_q(c_p)=1 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 13310 residues mod pi(q^5)=146410, ok
+p=21 q=11 L: a=0 v_q(c_p)=1 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 13310 residues mod pi(q^5)=146410, ok
+p=61 q=11 F: a=0 v_q(c_p)=2 mu=2  f>mu formula matches conjecture: True;  f<=mu: checked 1756920 residues mod pi(q^7)=17715610, ok
+p=61 q=11 L: a=0 v_q(c_p)=2 mu=2  f>mu formula matches conjecture: True;  f<=mu: checked 1756920 residues mod pi(q^7)=17715610, ok

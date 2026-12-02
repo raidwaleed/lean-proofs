@@ -1,0 +1,19 @@
+# First run. The BAD counts at p = 21 and p = 61 are a script bug; see odd_theoremG_recheck.out and PROOF_ODD.md section 9.
+p=5 q=11 F: a=0 v_q(c_p)=1 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=5 q=11 L: a=0 v_q(c_p)=1 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=7 q=29 F: a=0 v_q(c_p)=1 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=7 q=29 L: a=0 v_q(c_p)=1 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=21 q=11 F: a=0 v_q(c_p)=1 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 13299 residues mod pi(q^5)=146410, 11 BAD
+p=21 q=11 L: a=0 v_q(c_p)=1 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 13299 residues mod pi(q^5)=146410, 11 BAD
+p=11 q=11 F: a=1 v_q(c_p)=0 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=11 q=11 L: a=1 v_q(c_p)=0 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=19 q=19 F: a=1 v_q(c_p)=0 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=19 q=19 L: a=1 v_q(c_p)=0 mu=0  f>mu formula matches conjecture: True;  f<=mu: none needed
+p=55 q=11 F: a=1 v_q(c_p)=2 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 1610510 residues mod pi(q^7)=17715610, ok
+p=55 q=11 L: a=1 v_q(c_p)=2 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 1610510 residues mod pi(q^7)=17715610, ok
+p=57 q=11 F: a=0 v_q(c_p)=2 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 146410 residues mod pi(q^6)=1610510, ok
+p=57 q=11 L: a=0 v_q(c_p)=2 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 146410 residues mod pi(q^6)=1610510, ok
+p=59 q=11 F: a=0 v_q(c_p)=2 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 146410 residues mod pi(q^6)=1610510, ok
+p=59 q=11 L: a=0 v_q(c_p)=2 mu=1  f>mu formula matches conjecture: True;  f<=mu: checked 146410 residues mod pi(q^6)=1610510, ok
+p=61 q=11 F: a=0 v_q(c_p)=2 mu=2  f>mu formula matches conjecture: True;  f<=mu: checked 1756799 residues mod pi(q^7)=17715610, 121 BAD
+p=61 q=11 L: a=0 v_q(c_p)=2 mu=2  f>mu formula matches conjecture: True;  f<=mu: checked 1756799 residues mod pi(q^7)=17715610, 121 BAD

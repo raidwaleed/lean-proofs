@@ -22,24 +22,18 @@ def luc(n):
     for _ in range(n): a, b = b, a + b
     return a
 
+import odd_theoremG as TG
+
 def solve_psi(p):
-    """Return (c, coeffs) with Psi = sum coeffs[j] x^(p-j) y^j integral and c minimal."""
-    N = p + 1
-    # S maps coefficient vector a (Psi = sum a_j x^{p-j} y^j) to Psi(y, x+y).
-    S = [[Fraction(0)] * N for _ in range(N)]   # S[row=monomial i][col=j]
-    for j in range(N):
-        # x'^(p-j) * (x + x')^j  with x' = y : y^(p-j) * sum_t C(j,t) x^t y^(j-t)
-        for t in range(j + 1):
-            # monomial x^t y^(p-t) -> index i = p - t
-            S[p - t][j] += comb(j, t)
-    A = [[S[i][j] - (1 if i == j else 0) for j in range(N)] for i in range(N)]
-    rhs = [Fraction(1 if i == 0 else 0) for i in range(N)]
-    M = sp.Matrix(A); sol = M.LUsolve(sp.Matrix(rhs))
-    sol = [sp.Rational(v) for v in sol]
-    c = reduce(lambda u, v: u * v // gcd(u, v), [int(v.q) for v in sol], 1)
-    coeffs = [int(v * c) for v in sol]
-    g = reduce(gcd, coeffs + [c])
-    return c // g, [v // g for v in coeffs]
+    """Return (c, coeffs) with Psi = sum coeffs[j] x^(p-j) y^j integral and c minimal (exact)."""
+    return TG.solve_psi(p)
+
+_PF = {}
+def PF(n):
+    """Prime factors of a small factor n (cached)."""
+    if n <= 1: return []
+    if n not in _PF: _PF[n] = sp.primefactors(n)
+    return _PF[n]
 
 def psi_eval(co, x, y):
     p = len(co) - 1
@@ -103,6 +97,7 @@ CF, CL = (-1, 2), (-5, 0)        # gradient of c(x,y) = y^2 - xy - x^2 at Y_F, Y
 rows = []
 out = []
 for p in range(3, PMAX + 1, 2):
+    print("progress: p =", p, flush=True, file=sys.stderr)
     c, co = solve_psi(p)
     # sanity: the identity, on random integers
     for (x, y) in ((3, 7), (-2, 5), (11, -4)):
@@ -120,9 +115,14 @@ for p in range(3, PMAX + 1, 2):
     TF, TL = taylor(co, YF), taylor(co, YL)
     gF = (TF.get((1, 0), 0), TF.get((0, 1), 0)); gL = (TL.get((1, 0), 0), TL.get((0, 1), 0))
     detF = gF[0] * CF[1] - gF[1] * CF[0]; detL = gL[0] * CL[1] - gL[1] * CL[0]
-    cand = set(sp.primefactors(10 * p * Lam)) | set(sp.primefactors(Del))
-    out.append("p = %d: c_p = %s = %s; Lam_p = %s; Del_p primes = %s" % (
-        p, c, sp.factorint(c), Lam, sorted(sp.primefactors(Del))))
+    # factor the small pieces only (L_d, F_d, primes <= p); never the huge products or c_p itself
+    delp = set(sp.primerange(2, p + 1))
+    for d in range(1, p + 1): delp |= set(PF(fib(d)))
+    cand = {2, 5} | set(PF(p)) | delp
+    for d in range(1, p + 1, 2): cand |= set(PF(luc(d)))
+    cval = {q: v(q, c) for q in sorted(cand) if c % q == 0}
+    out.append("p = %d: c_p = %s, valuations at candidate primes %s; Del_p primes = %s" % (
+        p, c, cval, sorted(delp)))
     out.append("   grad Psi at Y_F = %s, at Y_L = %s; det_F = %d, det_L = %d" % (gF, gL, detF, detL))
     for q in sorted(cand):
         a = v(q, p); m = p // q ** a
@@ -172,6 +172,15 @@ for p in range(3, PMAX + 1, 2):
             else: note = "gain prime, Taylor test fails"
         else:
             note = "q | p and q | c_p (gain and loss overlap)"
+        if status is None and u1 is not None and q % 2 == 1 and q != 5:
+            # Theorem G (PROOF_ODD.md section 9), with the finite check for 1 <= f <= mu
+            res = TG.analyse(p, q, co, c)
+            if all(r[4] and (r[5] == "none needed" or r[5].endswith(", ok")) for r in res):
+                status = "Thm G: a=%d v=%d mu=(%d,%d), %s" % (res[0][1], res[0][2], res[0][3], res[1][3],
+                                                             "; ".join(r[5] for r in res if r[5] != "none needed") or "no finite check")
+                note = ""
+            else:
+                note = (note + "; " if note else "") + "Theorem G: " + " | ".join("%s gen=%s fin=%s" % (r[0], r[4], r[5]) for r in res)
         if u1 is None:
             note = (note + "; " if note else "") + "level one not covered"
             status = None
@@ -211,6 +220,8 @@ for p in range(3, PMAX + 1, 2):
                     part = st.split(":")[1].split(",")[0 if nm == "F" else 1]
                     if f >= 1 and "loss" in part: pred = f - 1
                     if f >= 1 and "gain" in part: pred = f + 1
+                elif "Thm G" in st:
+                    if f >= 1: pred = TG.conj_val(p, q, f)
                 elif "gain" in st:
                     if f >= 1: pred = f + v(q, p)
                 tested += 1

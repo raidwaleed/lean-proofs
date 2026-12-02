@@ -1,0 +1,21 @@
+inert loss candidates (none expected): []
+cases (p <= 61, prime of R above odd q != 5, q | L_d for odd d <= p, J nonempty): 2212
+criterion T (with unit parts 1/eps_j) disagrees with the alpha-rule in 8 cases
+criterion N (numerators only)          disagrees with the alpha-rule in 48 cases
+indices with v(lambda_j - 1) >= 2 (Wall-Sun-Sun type): [(55, 11, 'F', 55), (55, 11, 'L', 55), (55, 11, 'F', 0), (55, 11, 'L', 0), (57, 11, 'F', 1), (57, 11, 'L', 1), (57, 11, 'F', 56), (57, 11, 'L', 56), (59, 11, 'F', 57), (59, 11, 'L', 57)]
+  disagreement ('T', 55, 11, 'F', 8, [5, 15, 25, 35, 45, 55], True)
+  disagreement ('N', 55, 11, 'F', 8, [5, 15, 25, 35, 45, 55], True)
+  disagreement ('T', 55, 11, 'L', 8, [5, 15, 25, 35, 45, 55], True)
+  disagreement ('N', 55, 11, 'L', 8, [5, 15, 25, 35, 45, 55], True)
+  disagreement ('T', 55, 11, 'F', 4, [0, 10, 20, 30, 40, 50], True)
+  disagreement ('N', 55, 11, 'F', 4, [0, 10, 20, 30, 40, 50], True)
+  disagreement ('T', 55, 11, 'L', 4, [0, 10, 20, 30, 40, 50], True)
+  disagreement ('N', 55, 11, 'L', 4, [0, 10, 20, 30, 40, 50], True)
+  disagreement ('T', 61, 11, 'F', 8, [3, 13, 23, 33, 43, 53], False)
+  disagreement ('N', 61, 11, 'F', 8, [3, 13, 23, 33, 43, 53], False)
+  disagreement ('T', 61, 11, 'L', 8, [3, 13, 23, 33, 43, 53], False)
+  disagreement ('N', 61, 11, 'L', 8, [3, 13, 23, 33, 43, 53], False)
+  disagreement ('T', 61, 11, 'F', 4, [8, 18, 28, 38, 48, 58], False)
+  disagreement ('N', 61, 11, 'F', 4, [8, 18, 28, 38, 48, 58], False)
+  disagreement ('T', 61, 11, 'L', 4, [8, 18, 28, 38, 48, 58], False)
+  disagreement ('N', 61, 11, 'L', 4, [8, 18, 28, 38, 48, 58], False)

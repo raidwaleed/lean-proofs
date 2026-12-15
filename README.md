@@ -1,19 +1,48 @@
 # Lean proofs
 
-Machine-checked Lean 4 proofs and formalizations submitted by [@raidwaleed](https://github.com/raidwaleed)
-to two public problem sites:
+Research software, written proofs and Lean 4 formalizations by [@raidwaleed](https://github.com/raidwaleed).
+The repository also includes contributions to two public problem sites.
 
 - **Unsolved Science** ([unsolvedscience.org](https://unsolvedscience.org), repository
   `Okidoki9903/unsolved-science`),
 - **Left to Solve** ([lefttosolve.com](https://lefttosolve.com), repository
   `lefttosolve2/open-math-agents`).
 
-The files were written with AI assistance (Anthropic's Claude models, working in Claude Code) and
-are checked by the Lean kernel. Nothing here has been peer reviewed.
+The problem submissions were written with AI assistance using Claude Code. Each research project
+describes its own use of AI and the scope of its Lean checks.
 
 **Status on 2 December 2026.** Six pull requests listed below have been merged (Unsolved Science
 `#1034`, `#1110`, `#1478`, `#1489`, `#1557`, and Left to Solve `#111422`); the remaining pull
 requests are open. The pull request links show the current state.
+
+## Recovering relative prime sizes from the periods of recurrence sums
+
+[Preprint](https://doi.org/10.5281/zenodo.25228205) · [Source and reproduction guide](recurrence-periods/) · [Archived software](https://doi.org/10.5281/zenodo.25228819) · [Citation](recurrence-periods/CITATION.cff)
+
+For each window length, take the gcd of sums of consecutive powers of a recurrence and divide it
+by the corresponding gcd for first powers. The preprint studies how the least periods of these
+ratios encode the relative sizes of prime factors of the quadratic form `y² − axy − x²`.
+
+The [MIT-licensed supplement](recurrence-periods/LICENSE) includes Python programs, Lean 4 sources
+and [reference outputs](recurrence-periods/results/). Lean checks local results at regular primes
+and results for cubes. The distribution and reconstruction bounds have written proofs in the preprint.
+
+To reproduce the first example, start at the repository root with Python 3.10 or later.
+
+```sh
+cd recurrence-periods
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 periods.py 1 1 3 5 20
+```
+
+The least period is 60 and the ratio at length 20 is 5/11. See the [reproduction guide](recurrence-periods/README.md)
+for the full test suite, file checksums and Lean build instructions.
+
+**Cite the preprint** as Raidh Shaaz Waleed (2026), *Recovering relative prime sizes from the periods of recurrence sums*,
+Zenodo, [10.5281/zenodo.25228205](https://doi.org/10.5281/zenodo.25228205).
+For the code, cite [10.5281/zenodo.25228819](https://doi.org/10.5281/zenodo.25228819).
 
 ## Side results on Erdős Problem 677: least common multiples of blocks of unequal length
 
@@ -36,14 +65,16 @@ different lengths:
 Not refereed. The note in the folder states the exact status of each claim, the prior work, and
 that one possibly overlapping paper could not be read, so no novelty is claimed.
 
-## New result: the gcd of sums of consecutive Fibonacci and Lucas powers (all odd powers p ≥ 3, plus 4th and 6th powers)
+## Fibonacci and Lucas power sums
 
 Folder: [fibonacci-power-gcd](fibonacci-power-gcd). First published here on 2 December 2026.
 
 For `k ≥ 1`, take all sums of `k` consecutive cubes `F_n³ + ⋯ + F_{n+k-1}³` of Fibonacci numbers
 and ask for their greatest common divisor; likewise for Lucas numbers and for fourth, fifth, sixth and seventh powers.
-Mbirika and Spilker asked for these values in Question 6.1 of *GCD of sums of k consecutive
-squares of generalized Fibonacci numbers* (Fibonacci Quart. 60 (2022)).
+These formulas address cases of [Question 6.1](https://arxiv.org/abs/2204.12626) of Mbirika and
+Spilker (*Fibonacci Quarterly*, 2022). The [paper](https://doi.org/10.5281/zenodo.24974561) and
+the Lean files below cover specific powers. For general odd powers, the Fibonacci proof is complete
+and the Lucas argument has a remaining case described below.
 
 | Power | Sequence | gcd of all sums of `k` consecutive powers |
 |---|---|---|
@@ -83,8 +114,8 @@ otherwise.
   and Spilker with its two cases interchanged; for Lucas cubes the printed conjecture is replaced.
   Z. He's preprint of 30 November 2026 (doi:10.5281/zenodo.24669514) showed that the printed
   formulas fail and is credited in the paper. For higher powers see the next item.
-- **All odd powers `p ≥ 3` — proved unconditionally and machine-checked in Lean 4 (updated 2 December 2026).**
-  In [OddPowersGcd.lean](fibonacci-power-gcd/OddPowersGcd.lean) (3,596 lines, Lean 4.33.1 + Mathlib, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and [PROOF_ALL_ODD.md](fibonacci-power-gcd/PROOF_ALL_ODD.md), we prove the complete unconditional prime-power formula for **every** odd `p ≥ 3` and **every** `k ≥ 1` (requiring no Wall–Sun–Sun assumption):
+- **Odd powers `p ≥ 3` in Lean 4 (updated 2 December 2026).**
+  In [OddPowersGcd.lean](fibonacci-power-gcd/OddPowersGcd.lean) (3,596 lines, Lean 4.33.1 + Mathlib, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only) and [PROOF_ALL_ODD.md](fibonacci-power-gcd/PROOF_ALL_ODD.md), we give an unconditional Fibonacci formula for every odd `p ≥ 3` and every `k ≥ 1`, together with the Lucas cases detailed here.
   - **Fibonacci (`FibOddPowers.fib_odd_gcd`, `fib_odd_exact`, `fib_odd_prime_pow` — 100% unconditional for all odd `p ≥ 3`, all `k ≥ 1`, all primes `q`):**
     - `q ∤ 𝓕(k)`: `v_q(𝒢ᵖ_F(k)) = 0`.
     - `q = 2`, `3 ∣ k`: `v_2(𝒢ᵖ_F(k)) = v_2(𝓕(k)) − [6 ∣ k]`.
@@ -94,7 +125,7 @@ otherwise.
   - **Lucas (`FibOddPowers.luc_odd_prime_pow_of_dvd`):** The exact same prime-power valuation holds for every prime `q ∣ 𝓛(k)` (with `+v_5(p)` at `q = 5` when `4 ∣ k`), and Fibonacci and Lucas have identical offsets at every odd prime `q ≠ 5`. The non-divisibility half (`q ∤ 𝓛(k) ⇒ q ∤ 𝒢ᵖ_L(k)`) is proved unconditionally for `q = 2, 5`, all even `α(q)`, and whenever `gcd(p, q − 1) < α(q)`; the sole remaining narrow open subcase is odd `q ≡ 1 (mod 4)` with odd `α(q) ≥ 7`, `gcd(p, q − 1) ≥ α(q)`, and `4 ∣ k, α(q) ∤ k` (0 violations tested up to `q = 4.6 × 10¹⁰`).
   - **Disproof of the earlier `α`-rule conjecture (`FibOddPowers.counterexample_p189_q911`, machine-checked):**
     Our earlier [PROOF_ODD.md](fibonacci-power-gcd/PROOF_ODD.md) conjectured a simpler threshold rule (`loss` iff `α(q) ≡ 2 (mod 4)` and `(p mod (q − 1)) ≥ α(q)/2`; `gain` iff `q ∣ p` and `α(q) ≢ 2 (mod 4)`), which holds for all odd `p ≤ 187` (we prove why: for `m ≤ r < 3m` the Binet sum has a single nonzero term) **and fails first at `p = 189, q = 911, k = 70`** (`α(911) = 70 ≡ 2 (mod 4)`): the `α`-rule predicts a loss, yet `911 ∣ ∑_{i=n}^{n+69} F_i^189` for all `n ≥ 0` because `C(189, 7) + C(189, 77) + C(189, 147) ≡ 0 (mod 911)`. Higher powers also exhibit genuine gains at `α(q) ≡ 2 (mod 4)` (e.g., `p = 4809 = 229 · 21, q = 229`) and partial gains (`p = 229² · 21`).
-  - Even powers: the fourth- and sixth-power formulas above are machine-checked; even powers `n ≥ 8` remain open.
+  - Even powers: the fourth- and sixth-power formulas above are machine-checked; this project does not settle even powers `n ≥ 8`.
 - **Not peer reviewed.** The work was done with substantial AI assistance (Anthropic's Claude models and Google's Gemini / Antigravity) and checked by the Lean 4 kernel.
   If you know of earlier work, or find an error, please open an issue.
 - **Checks.** [checks/](fibonacci-power-gcd/checks) holds the Python scripts that test the formulas

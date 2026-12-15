@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the code and the accompanying preprint when discussing the mathematical results."
+type: software
+title: "Software supplement for Recovering relative prime sizes from the periods of recurrence sums"
+authors:
+  - family-names: Waleed
+    given-names: Raidh Shaaz
+    orcid: "https://orcid.org/0009-0003-8360-7835"
+doi: "10.5281/zenodo.25228819"
+url: "https://zenodo.org/records/25228819"
+license: MIT
+references:
+  - type: report
+    title: "Recovering relative prime sizes from the periods of recurrence sums"
+    authors:
+      - family-names: Waleed
+        given-names: Raidh Shaaz
+        orcid: "https://orcid.org/0009-0003-8360-7835"
+    doi: "10.5281/zenodo.25228205"
+    year: 2026
+    institution:
+      name: Zenodo

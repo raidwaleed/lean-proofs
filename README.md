@@ -1,4 +1,6 @@
-# Lean proofs
+# Lean proofs and research software
+
+[![Recurrence verification](https://github.com/raidwaleed/lean-proofs/actions/workflows/recurrence.yml/badge.svg)](https://github.com/raidwaleed/lean-proofs/actions/workflows/recurrence.yml) [![Preprint](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25228205-126461)](https://doi.org/10.5281/zenodo.25228205) · [ORCID](https://orcid.org/0009-0003-8360-7835)
 
 Research software, written proofs and Lean 4 formalizations by [@raidwaleed](https://github.com/raidwaleed).
 The repository also includes contributions to two public problem sites.
@@ -37,7 +39,20 @@ python3 -m pip install -r requirements.txt
 python3 periods.py 1 1 3 5 20
 ```
 
-The least period is 60 and the ratio at length 20 is 5/11. See the [reproduction guide](recurrence-periods/README.md)
+For this example the recurrence starts with 1, 3, 4, 7, 11, … and the exponent is 5.
+The ratio repeats every 60 lengths. Three divisibility tests explain the pattern.
+
+| Window length | Multiple of 4 | Multiple of 6 | Multiple of 10 | Ratio |
+| ---: | :---: | :---: | :---: | ---: |
+| 4 | ×5 | | | 5 |
+| 6 | | ÷2 | | 1/2 |
+| 10 | | | ÷11 | 1/11 |
+| 20 | ×5 | | ÷11 | 5/11 |
+| 60 | ×5 | ÷2 | ÷11 | 5/22 |
+
+Each factor can be read separately from the reduced ratio, so the least period is `lcm(4, 6, 10) = 60`.
+The [workflow](.github/workflows/recurrence.yml) runs the four Python comparisons and checks the Lean build and axiom reports.
+ See the [reproduction guide](recurrence-periods/README.md)
 for the full test suite, file checksums and Lean build instructions.
 
 **Cite the preprint** as Raidh Shaaz Waleed (2026), *Recovering relative prime sizes from the periods of recurrence sums*,

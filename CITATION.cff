@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Cite the specific paper or software record below when using that work. For the collection as a whole, cite this repository at the commit you used."
+title: "Lean proofs and research software"
+type: software
+authors:
+  - family-names: Waleed
+    given-names: Raidh Shaaz
+    orcid: "https://orcid.org/0009-0003-8360-7835"
+repository-code: "https://github.com/raidwaleed/lean-proofs"
+keywords:
+  - number theory
+  - recurrence sequences
+  - formal verification
+  - Lean 4
+references:
+  - type: report
+    title: "Recovering relative prime sizes from the periods of recurrence sums"
+    authors:
+      - family-names: Waleed
+        given-names: Raidh Shaaz
+        orcid: "https://orcid.org/0009-0003-8360-7835"
+    doi: "10.5281/zenodo.25228205"
+    year: 2026
+  - type: software
+    title: "Software supplement for Recovering relative prime sizes from the periods of recurrence sums"
+    authors:
+      - family-names: Waleed
+        given-names: Raidh Shaaz
+        orcid: "https://orcid.org/0009-0003-8360-7835"
+    doi: "10.5281/zenodo.25228819"
+    year: 2026
+  - type: report
+    title: "Gcds of sums of consecutive Fibonacci and Lucas powers"
+    authors:
+      - family-names: Waleed
+        given-names: Raidh Shaaz
+        orcid: "https://orcid.org/0009-0003-8360-7835"
+    doi: "10.5281/zenodo.24974561"
+    year: 2026
